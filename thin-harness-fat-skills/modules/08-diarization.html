@@ -1,0 +1,139 @@
+  <section class="module" id="diarization" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">07</span>
+        <h2 class="module-title">Diarization：结构化理解</h2>
+        <p class="module-subtitle">读 50 份文档，输出 1 页判断</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Diarization 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>YC 有 6,000 个创始人参加活动。传统方法：15 人的项目团队阅读申请、凭直觉判断、更新电子表格。200 个创始人时还行，<strong>6,000 个时就崩了</strong>。</p>
+            <p>没有人能在工作记忆中同时持有 6,000 份档案，并注意到拉各斯、新加坡和布鲁克林的三个创始人在各自的 1:1 聊天中用不同的词描述了同一个痛点。<strong>模型可以。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"The model reads everything about a subject and writes a structured profile. Read 50 documents, produce 1 page of judgment. No SQL query produces this. No RAG pipeline produces this."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Diarization：让 AI 阅读一个主题的所有资料，综合矛盾信息，输出结构化的判断档案。">Diarization</span> 是 AI 最擅长的事：完整阅读所有资料，在脑中同时持有矛盾信息，注意到什么变了、什么时候变的，然后写出结构化的判断——不是信息的罗列，而是<strong>情报</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YC Data Pipeline — Diagram -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：YC 创始人画像</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>多源数据输入</h4>
+              <p>申请表 · 问卷 · 1:1 顾问聊天记录 · X 推文 · GitHub commits · Claude Code 使用记录</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>AI 完整阅读（Latent）</h4>
+              <p>模型同时持有所有信息，注意到跨来源的矛盾和模式</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>结构化输出</h4>
+              <p><code>SAYS: "Datadog for AI agents"</code><br><code>ACTUALLY BUILDING: 80% commits in billing → FinOps tool</code></p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">4</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>每夜自动更新（Cron 2AM）</h4>
+              <p>6,000 个创始人画像，每晚刷新，永远保持最新</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison: SQL vs RAG vs Diarization -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">为什么 SQL 和 RAG 做不到？</h3>
+        <div class="flowchart">
+          <div class="flowchart-bracket">
+            <div class="flowchart-node deterministic" style="flex: 1; border-color: var(--color-error);">
+              SQL 查询<small>精确匹配关键词<br>❌ 搜不到「言行不一」</small>
+            </div>
+            <div class="flowchart-node deterministic" style="flex: 1; border-color: var(--color-error);">
+              <span class="term" data-definition="RAG（Retrieval-Augmented Generation）：先检索相关片段，再让 AI 基于片段生成回答。只看片段，不看全貌。">RAG</span> 管道<small>检索片段 + 生成<br>❌ 无法发现跨源矛盾</small>
+            </div>
+            <div class="flowchart-node fat-skill" style="flex: 1;">
+              Diarization<small>完整阅读 + 综合判断<br>✅ 发现言行不一</small>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>SQL 只能匹配关键词——搜不到「这个人说自己做监控，但实际在做账单」。RAG 检索的是片段——看不到跨来源的矛盾。<strong>只有完整阅读所有资料并综合判断，才能发现「SAYS」和「ACTUALLY BUILDING」的差距。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 3 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>选一个你了解的人（公众人物），找 3 个不同来源的信息。尝试做一次 Diarization：他们「说的」和「做的」一致吗？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>Diarization 依赖 AI 的判断力。如果 AI 判断出错——比如误读了 commit 记录的含义——后果是什么？这种方法的风险如何控制？</p>
+        </div>
+        <div class="bloom-question" data-level="6">
+          <span class="bloom-level-label" style="color:#C93B3B">创造</span>
+          <p>设计一个 Diarization 应用：输入一个求职者的简历、GitHub、LinkedIn、面试记录，输出结构化档案。写出 SAYS vs ACTUALLY 的输出格式。</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-diarize">
+        <div class="quiz-question-block" data-correct="C"
+             data-explanation-right="对！Diarization 的核心是完整阅读多个信息源，发现跨源矛盾。Kim 的重新分类需要同时阅读申请表和聊天记录，发现「声称做开发工具」和「实际做合规自动化」的矛盾。"
+             data-explanation-wrong="关键词搜索只能匹配精确文字，RAG 只看片段。要发现跨源矛盾需要完整阅读和综合判断——这就是 Diarization。">
+          <p class="quiz-question">YC 系统发现 Kim 申请表写「开发工具」，但聊天中说的是 SOC2 合规。系统建议移到 FinTech。这靠的是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 关键词搜索匹配到了「SOC2」</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. RAG 检索到了相关聊天片段</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. Diarization——AI 完整阅读了申请和聊天记录，发现跨源矛盾</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 人工审核团队发现的</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-diarize')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-diarize')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>

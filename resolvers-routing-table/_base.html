@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolvers：给 AI 智能装一张路由表</title>
+
+  <!-- Google Fonts: Noto Serif SC · Noto Sans SC · Bricolage Grotesque · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab" data-tab="original" onclick="switchTab('original')">📄 原文阅读</button>
+        <button class="nav-tab active" data-tab="guide" onclick="switchTab('guide')">📖 学习指南</button>
+      </div>
+      <div class="nav-controls">
+        <!-- Guide controls -->
+        <div id="guide-toolbar" style="display:flex;align-items:center;gap:6px;">
+          <button class="nav-notes-btn" id="nav-notes-btn" onclick="toggleNotesPanel()" aria-label="笔记">✏️ 笔记</button>
+          <button class="bionic-toggle" id="bionic-toggle" onclick="toggleBionic()" aria-label="Toggle Bionic Reading">⚡ Bionic</button>
+          <button class="export-md-btn" onclick="copyGuideMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+        <!-- Original text controls -->
+        <div id="original-toolbar-nav" style="display:none;align-items:center;gap:6px;">
+          <button class="lang-toggle active" data-lang="bilingual" onclick="switchLang('bilingual')">中英对照</button>
+          <button class="lang-toggle" data-lang="en" onclick="switchLang('en')">English</button>
+          <button class="lang-toggle" data-lang="zh" onclick="switchLang('zh')">中文</button>
+          <button class="export-md-btn" onclick="copyOriginalMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Vertical progress dots (guide view only) -->
+  <div class="side-dots" id="side-dots" role="tablist">
+    <button class="nav-dot active" role="tab" aria-selected="true"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+  </div>
+
+  <!-- Highlight popup -->
+  <div id="hl-popup">
+    <div class="hl-dot" style="background:#fef08a" onclick="doHL('y')" title="黄色"></div>
+    <div class="hl-dot" style="background:#bbf7d0" onclick="doHL('g')" title="绿色"></div>
+    <div class="hl-dot" style="background:#bfdbfe" onclick="doHL('b')" title="蓝色"></div>
+    <div class="hl-dot" style="background:#fecdd3" onclick="doHL('p')" title="粉色"></div>
+  </div>
+
+  <!-- Notes panel -->
+  <div id="notes-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h3 style="margin:0">📌 我的笔记</h3>
+      <button onclick="toggleNotesPanel()" title="关闭"
+        style="width:28px;height:28px;border-radius:50%;border:none;background:#f3f4f6;
+               cursor:pointer;font-size:14px;color:#555;display:flex;align-items:center;
+               justify-content:center;flex-shrink:0;line-height:1">✕</button>
+    </div>
+    <div id="notes-list"></div>
+    <div class="export-row">
+      <button class="export-btn" onclick="exportHLNotes()">📄 导出为 Markdown</button>
+      <button class="export-btn" onclick="copyHLMd()">📋 复制为 Markdown</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->

@@ -1,0 +1,108 @@
+  <section class="module" id="skill-files" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">03</span>
+        <h2 class="module-title">Skill File：Markdown 即代码</h2>
+        <p class="module-subtitle">一个技能文件，就像一个函数调用</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Skill File 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 给自己的 AI 代理定了一条规则：<strong>「如果我不得不问你两次同样的事，你就失败了。」</strong></p>
+            <p>没有 Skill File 的人每天都在「问两次」——每次让 AI 做代码审查，都要重新解释「先检查安全漏洞，再看代码风格，最后写总结」。这些指令散落在聊天记录里，下次打开新对话又得重来。</p>
+            <p>Skill File 解决的就是这个问题：<strong>把你的工作流程写成一份 Markdown 文件，AI 永远记住，永远按同样的标准执行。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"A skill file is a reusable markdown procedure that teaches the model HOW to do something. Not WHAT to do. The user supplies the specifics. The skill supplies the process."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Skill File：用 Markdown 编写的可复用工作流程。教 AI「怎么做」，而不是「做什么」。像函数一样接受参数，同一个流程可以产出完全不同的结果。">Skill File</span> 教模型<strong>怎么做</strong>（HOW），用户提供<strong>做什么</strong>（WHAT）。同一个 Skill，传入不同的参数，就变成完全不同的能力。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: /investigate -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：同一个 /investigate，两个世界</h3>
+        <div class="flowchart">
+          <div class="flowchart-node highlight">
+            /investigate<small>7 个步骤：界定数据集 → 建立时间线 → 逐份 Diarize → 综合 → 正反论证 → 标注来源<br>参数：TARGET · QUESTION · DATASET</small>
+          </div>
+          <div class="flowchart-arrow"></div>
+          <div class="flowchart-row">
+            <div class="flowchart-node fat-skill">
+              调用 #1<small>TARGET: Dr. Sarah Chen<br>DATASET: 210 万封邮件<br>QUESTION: 安全科学家被压制了吗？<br>→ 医学研究分析师</small>
+            </div>
+            <div class="flowchart-node fat-skill">
+              调用 #2<small>TARGET: Pacific Corp<br>DATASET: FEC 选举档案<br>QUESTION: 空壳公司协调捐款？<br>→ 法务调查员</small>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>同一个 Markdown 文件，同样的七个步骤。传入医学数据，它是研究分析师；传入选举档案，它是法证调查员。<strong>这不是 prompt 工程，这是软件设计</strong>——用 Markdown 做编程语言，用人类判断力做运行时。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key insight -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">关键洞察</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Markdown is actually code. A skill file is a more perfect encapsulation of capability than rigid source code, because it describes process, judgment, and context in the language the model already thinks in."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p>传统编程用 Python、JavaScript。但 AI 模型的「母语」是自然语言。Skill File 用模型最流利的语言写工作手册，描述的不仅是步骤，还有<strong>判断标准</strong>——什么时候该深挖，什么时候该放弃。而且当更强的模型发布时，<strong>所有 Skill 自动变强</strong>，因为判断力的运行时升级了。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header">
+          <h4>深度思考</h4>
+        </div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你每周重复做的一项 AI 工作流是什么？试着把它写成一个 Skill File——列出步骤、参数、判断标准。</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>有人说「Skill File 就是高级 prompt，没什么新的」。你同意吗？提示：考虑可复用性、参数化、和模型升级后的表现变化。</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-skill">
+        <div class="quiz-question-block" data-correct="C"
+             data-explanation-right="没错！Skill File 描述的是「过程」，参数决定「世界」。同一个流程用在不同数据上，就变成了不同的能力。"
+             data-explanation-wrong="Skill File 的核心不是模板或 prompt——它是一个可复用的「过程描述」，像函数一样接受参数。">
+          <p class="quiz-question">一个 /investigate Skill File 被用来分析医学邮件和选举档案，产生完全不同的结果。这最像下面哪种情况？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 同一个 AI 聊天窗口回答不同问题</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 同一个模板填入不同内容</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 同一个函数传入不同参数，执行相同逻辑</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 两个不同的 AI 模型各自工作</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-skill')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-skill')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>

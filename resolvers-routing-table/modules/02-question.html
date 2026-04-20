@@ -1,0 +1,44 @@
+<section class="module" id="module-question" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">02 · THE BIG QUESTION</span>
+    <h2>为什么 AI 明明很聪明，却总犯蠢？</h2>
+
+    <div class="chat-window animate-in" id="chat-question">
+      <div class="chat-messages">
+        <div class="chat-message chat-message-right" data-sender="user" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+          <div class="chat-bubble">我的 AI 助手明明能写代码、做分析、查资料，但总是搞错简单的事——比如把文件存错地方，或者忘了自己有某个功能。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">你是不是把所有指令都塞进了一个巨大的文档里？</div>
+        </div>
+        <div class="chat-message chat-message-right" data-sender="user" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+          <div class="chat-bubble">对啊！我的指令文件有 20,000 行。我觉得信息越多，AI 就越聪明。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">这就是问题。你不是在教它，你是在<strong>淹没</strong>它。答案不是更多信息，而是<strong>在对的时刻给对的信息</strong>。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">这个"在对的时刻给对的信息"的机制，叫做 <strong>Resolver</strong>——一张 200 行的路由表，取代了 20,000 行的指令。</div>
+        </div>
+      </div>
+
+      <div class="chat-typing" style="display:none">
+        <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+        <div class="chat-typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="chat-next-btn">下一条 →</button>
+        <button class="chat-all-btn">全部显示</button>
+        <button class="chat-reset-btn">重置</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,123 @@
+  <section class="module" id="resolver" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">05</span>
+        <h2 class="module-title">Resolver：智能上下文路由</h2>
+        <p class="module-subtitle">在正确的时间，加载正确的知识</p>
+      </div>
+
+      <!-- 没有它会怎样 — Garry's confession -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Resolver 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 在文中坦白了自己的错误：<strong>「我的 CLAUDE.md 曾有 20,000 行。我遇到的每件事都扔进去——每个怪癖、每个模式、每个教训。完全荒谬。」</strong></p>
+            <p>结果：模型的注意力退化了。Claude Code 直接告诉他要缩减。</p>
+            <p>解决方案：砍到大约 200 行，只留指向文档的指针。<strong>Resolver 在需要时自动加载正确的文档</strong>——不再把图书馆搬给你，而是在你需要时递上那本书。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"A resolver is a routing table for context. When task type X appears, load document Y first. Skills say HOW. Resolvers say WHAT to load WHEN."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Resolver：上下文路由表。根据任务类型自动加载相关文档，确保模型在执行任务前拥有必要的背景知识。">Resolver</span> 是一张路由表：当任务类型 X 出现时，先加载文档 Y。Skill 说「怎么做」，Resolver 说「什么时候加载什么」。它不是被动等你指令，而是<strong>主动检测</strong>你在做什么，然后在你开口之前就准备好上下文。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: EVALS.md -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：开发者不知道 eval 测试的存在</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>开发者修改了一个 prompt 文件</h4>
+              <p>准备提交代码，不知道这个改动需要做什么验证</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver 检测到「prompt 修改」</h4>
+              <p>自动加载 <code>docs/EVALS.md</code>——开发者什么都不用做</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>模型读到规则</h4>
+              <p>「修改 prompt 后必须运行 eval 测试，准确率下降 &gt;2% 则回退」</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">✓</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>事故被避免</h4>
+              <p>开发者甚至不知道 eval 套件的存在——Resolver 在正确的时刻加载了正确的知识</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claude Code's built-in resolver -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">Claude Code 的内置 Resolver</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>Claude Code 已经内置了 Resolver：每个 Skill 都有一个描述字段，模型自动匹配用户意图和 Skill 描述。你永远不需要记住 <code>/ship</code> 命令——描述本身就是 Resolver。Garry 说它「就像 Clippy，但这次真的好用」。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你的项目有哪些「当 X 发生时应该先看 Y」的规则？写出 3 条 Resolver 规则。</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>Garry 把 20,000 行 CLAUDE.md 砍到 200 行。有没有可能砍得太狠？Resolver 可能遗漏什么？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-resolver">
+        <div class="quiz-question-block" data-correct="D"
+             data-explanation-right="完全正确！Resolver 的核心价值就是「按需加载」——在对的时刻提供对的上下文。把 20,000 行拆成按需加载的小文档，是 Garry 自己验证过的方案。"
+             data-explanation-wrong="问题不在模型大小或内容多少，而在于加载方式。Resolver 的做法是：拆成小文档，根据任务类型按需加载。">
+          <p class="quiz-question">你的 AI 助手有一个 15,000 行的知识库文件，但表现越来越差。最佳解决方案是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 升级到上下文窗口更大的模型</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 删掉一半内容，只保留最重要的</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 让 AI 自己决定需要读哪些部分</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 拆成多个小文档，用路由规则按需加载</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-resolver')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-resolver')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>

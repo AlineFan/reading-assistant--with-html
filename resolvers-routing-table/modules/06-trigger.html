@@ -1,0 +1,120 @@
+<section class="module" id="module-trigger" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">06 · CONCEPT</span>
+    <h2>Trigger Evals & Check-Resolvable：触发测试 & 可达性审计</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有触发测试会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">Garry Tan 的团队给 AI 助理做了一个签名追踪系统——追踪 DocuSign 截止日期、提醒未签文件。<strong>完美运行</strong>。</p>
+          <p class="bionic-target">但当有人问 "check my signatures" 时，系统一脸茫然。</p>
+          <p class="bionic-target">原因：Resolver 里没有"签名"相关的触发词。技能存在，能力存在，但系统<strong>不知道自己有这个能力</strong>。</p>
+          <p class="bionic-target"><strong>"It's like having a surgeon on staff but not listing them in the hospital directory."</strong></p>
+          <p class="bionic-target">比没有这个技能更糟——因为你<strong>以为</strong>系统能处理签名，但它不能。你不会去建一个"已经存在"的东西。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A skill that exists but isn't reachable creates the illusion of capability. You think the system handles signatures. It doesn't. And you don't find out until the moment it matters."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">消防演习。如果你从不做消防演习，你不知道：三楼的灭火器是坏的，后门钥匙不在该在的地方，新来的员工不知道逃生路线。这些问题<strong>在没有火灾时</strong>看起来都不存在。<span class="term" data-definition="Trigger Eval = Trigger(触发) + Eval(Evaluation的缩写，评估) = 触发测试。用预设的输入测试系统能否正确触发对应的技能。">Trigger Eval（触发测试）</span>就是定期做的"消防演习"——不是等出事了才发现灭火器坏了。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Trigger = 触发器/触发条件。用户说了什么话或做了什么动作时，系统应该激活哪个技能。比如'check my signatures'应该触发签名追踪技能。">Trigger（触发器）</span>：用户的某句话或某个动作，应该激活某个技能。比如 "check my signatures" 应该触发签名追踪。如果 Resolver 里没有这个触发条件，技能就是"隐形"的。</p>
+          <p class="bionic-target"><span class="term" data-definition="False Negative = False(错误的) + Negative(否定) = 假阴性。本该触发的技能没有触发——该响应的没响应。">False Negative（假阴性）</span>：该触发的技能没触发。用户说 "check my signatures"，系统没反应。原因：触发描述里没有"signatures"这个关键词。</p>
+          <p class="bionic-target"><span class="term" data-definition="False Positive = False(错误的) + Positive(肯定) = 假阳性。不该触发的技能被错误触发——响应了不该响应的东西。">False Positive（假阳性）</span>：错误的技能被触发了。用户说"查投资更新的邮件"，本该由 investor-update-ingest 处理，却被 pdf-ingest 抢走了。原因：两个触发条件有重叠。</p>
+          <p class="bionic-target"><span class="term" data-definition="Check-Resolvable = Check(检查) + Resolvable(可解析的) = 可达性检查。一个元技能，遍历所有技能文件，检查每个技能是否能通过 Resolver 被触发到。">Check-Resolvable（可达性审计）</span>：一个"检查检查者"的元技能——它遍历所有技能，验证每个都能通过 Resolver 被触达。发现不了的技能就是"暗能力"。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：40 个技能，6 个是"黑暗"的</h3>
+
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">Garry Tan 建了一个测试套件——50 条"用户输入 → 期望触发的技能"：</p>
+        </div>
+      </div>
+
+      <div class="card-grid stagger-children" style="margin-top:16px;">
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"check my signatures"</h3>
+          <p>期望 → executive-assistant（签名追踪部分）</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"who is Pedro Franceschi"</h3>
+          <p>期望 → brain-ops → gbrain search</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"save this article to brain"</h3>
+          <p>期望 → idea-ingest + RESOLVER.md</p>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in" style="margin-top:16px;">
+        <div class="translation-plain">
+          <p class="bionic-target">然后他跑了 <span class="term" data-definition="Meta-skill = Meta(关于自身的) + Skill(技能) = 元技能。一个检查其他技能是否正常运作的技能——检查检查者。">check-resolvable</span>（元技能），遍历整个链路：AGENTS.md → 技能文件 → 代码。</p>
+          <p class="bionic-target"><strong>结果：40+ 技能中，6 个完全不可达。15% 的能力是"黑暗"的。</strong></p>
+          <p class="bionic-target">一个航班追踪器没人能通过语音触发。一个内容创意生成器只在定时任务里跑，不能手动调用。一个引用修复工具存在于技能目录里但 Resolver 里根本没登记。</p>
+          <p class="bionic-target">修复方式？只是在 AGENTS.md 里加了触发条件。<strong>改 Markdown，不改代码。一个小时搞定。</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 05（<em>Filing Rules</em>）：归档规则靠一条强制令解决。触发测试的问题能不能也用同样的方法——加一条"每个新技能必须注册触发条件"的强制令？为什么 Garry Tan 还要额外建 check-resolvable？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>15% 的能力是"暗"的——这个数字让你惊讶吗？在你用过的工具/软件中，是否也有类似的"隐藏功能"现象？那些工具是怎么处理的（或者没处理）？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-trigger">
+      <p class="quiz-question">Garry Tan 的签名追踪技能运行正常但用户无法通过对话触发它。根据文章，这比"没有签名追踪功能"更糟糕，为什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为开发这个技能浪费了时间和资源
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为用户会对系统失去信任
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为你以为系统已经能处理签名，所以不会去建一个"已经存在"的功能——能力的幻觉比缺失更危险
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为不可达的技能会消耗系统计算资源
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>

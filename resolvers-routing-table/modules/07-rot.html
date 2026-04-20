@@ -1,0 +1,127 @@
+<section class="module" id="module-rot" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">07 · CONCEPT</span>
+    <h2>Context Rot：上下文腐烂</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有维护机制会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">即使你建了完美的 Resolver，即使通过了所有触发测试——<strong>90 天后它就会过期</strong>。</p>
+          <p class="bionic-target"><strong>"Day 1, the routing table is perfect... Day 30, three new skills exist that nobody added to the resolver... Day 60, two trigger descriptions don't match how users actually phrase things... Day 90, the resolver is a historical document."</strong></p>
+          <p class="bionic-target">Garry Tan 发现团队在绕过 Resolver，直接手动指定技能路径——"read skills/flight-tracker/SKILL.md"。系统运作是因为<strong>人记住了</strong>该调哪个技能。</p>
+          <p class="bionic-target"><strong>"That's not a system. That's a person with a filing cabinet."</strong>（那不是系统，那是一个人加一个文件柜。）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"The skill handles 'track this flight' but users say 'is my flight delayed?' The description says one thing. The user says another. The skill doesn't fire."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">花园。你精心种好了所有花，第一天非常漂亮。但如果从不除草、不浇水、不修剪——一个月后杂草冒出来，两个月后杂草和花一样多，三个月后花园变成荒地。Resolver 也一样：<strong>新技能不断出现但没人注册，用户措辞变化但触发描述没更新</strong>，路由表悄悄变成了一份过期的历史文档。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Context Rot = Context(上下文) + Rot(腐烂/腐化) = 上下文腐烂。路由表、文档或指令随时间失效的现象——不是突然坏掉，而是慢慢过期。">Context Rot（上下文腐烂）</span>：路由表随时间慢慢失效的现象。不是某一刻突然坏掉，而是每天偏离一点点，直到完全不可靠。</p>
+          <p class="bionic-target"><span class="term" data-definition="RLM = Reinforcement Learning from Monitoring = 从监控中强化学习。系统观察自己的任务分发记录，自动改写触发描述以提高匹配率。">RLM（监控强化学习）</span>：Garry Tan 提出的愿景——让 Resolver 观察自己的"交通流量"，自动修正错误。800 次任务分发后，系统发现 "is my flight on time" 从没触发 flight-tracker 但 "check my flight" 能触发，于是<strong>自动更新触发描述</strong>。</p>
+          <p class="bionic-target"><span class="term" data-definition="Self-healing = Self(自我) + Healing(修复) = 自愈。系统能自动发现并修复自身问题，不需要人类手动干预。">Self-healing（自愈）</span>：系统能自动发现和修复自身的路由问题。目前还是愿景，但 Claude Code 的 AutoDream 系统（空闲时自动整理记忆）是一个原始版本。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example: 90-day decay timeline -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：腐烂的 90 天时间线</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ Day 1：完美</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">每个技能都已注册。每个触发条件都准确。每条路径都能走通。你觉得自己是天才。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">⚠️ Day 30：裂缝出现</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">三个新技能被创建了——有的是为了应对突发需求，有的是凌晨 3 点的自动任务生成的。<strong>没有人更新 Resolver。</strong></p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🟡 Day 60：措辞漂移</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">触发描述写的是 "track this flight"，但用户说的是 "is my flight delayed?"——同一个意思，不同的措辞。技能不触发。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔴 Day 90：历史文档</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">Resolver 变成了系统<strong>过去</strong>能做什么的记录，不是现在能做什么。人们开始手动指定技能路径——"这不是系统，这是一个人加一个文件柜。"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RLM Vision -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">终极愿景：自愈 Resolver</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A resolver that learns from its own traffic. That's the endgame for agent governance."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象一个花园，它能<strong>自动除草</strong>。系统观察 800 次任务分发，发现哪些触发成功、哪些失败、哪些任务没有匹配到任何技能。然后自动改写 Resolver。"is my flight on time" 触发了 0 次？加进去。pdf-ingest 抢了 investor-update-ingest 的活？调优先级。</p>
+          <p class="bionic-target">Garry Tan 坦诚地说：<strong>"This is forward-looking. We haven't fully built it."</strong>（这是前瞻性的，我们还没完全做出来。）但方向已经清晰。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 06（<em>Trigger Evals</em>）：触发测试能发现"技能不可达"的问题。但 Context Rot 的问题是触发描述随时间变得不匹配。这两种问题，哪种更容易被发现？哪种更危险？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>自愈 Resolver 的 RLM 方案听起来很美，但有没有风险？如果系统基于"过去的流量"自动改写路由，会不会强化已有的使用模式而忽略新需求？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-rot">
+      <p class="quiz-question">Garry Tan 发现团队在直接手动指定 "read skills/flight-tracker/SKILL.md" 而不是通过 Resolver 路由。他为什么说这"不是一个系统"？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定比 Resolver 路由更慢
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定会导致技能执行出错
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为系统运作依赖于人记住该调哪个技能——人不在系统就瘫痪，这不是自动化
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定绕过了安全检查
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thin Harness, Fat Skills</title>
+
+  <!-- Google Fonts: Noto Serif SC · Noto Sans SC · Bricolage Grotesque · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2563eb;
+      --color-accent-hover: #1d4ed8;
+      --color-accent-light: #eff6ff;
+      --color-accent-muted: #60a5fa;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab" data-tab="original" onclick="switchTab('original')">📄 原文阅读</button>
+        <button class="nav-tab active" data-tab="guide" onclick="switchTab('guide')">📖 学习指南</button>
+      </div>
+      <div class="nav-controls">
+        <!-- Guide controls -->
+        <div id="guide-toolbar" style="display:flex;align-items:center;gap:6px;">
+          <button class="nav-notes-btn" id="nav-notes-btn" onclick="toggleNotesPanel()" aria-label="笔记">✏️ 笔记</button>
+          <button class="bionic-toggle" id="bionic-toggle" onclick="toggleBionic()" aria-label="Toggle Bionic Reading">⚡ Bionic</button>
+          <button class="export-md-btn" onclick="copyGuideMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+        <!-- Original text controls -->
+        <div id="original-toolbar-nav" style="display:none;align-items:center;gap:6px;">
+          <button class="lang-toggle active" data-lang="bilingual" onclick="switchLang('bilingual')">中英对照</button>
+          <button class="lang-toggle" data-lang="en" onclick="switchLang('en')">English</button>
+          <button class="lang-toggle" data-lang="zh" onclick="switchLang('zh')">中文</button>
+          <button class="export-md-btn" onclick="copyOriginalMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Vertical progress dots (guide view only) -->
+  <div class="side-dots" id="side-dots" role="tablist">
+    <button class="nav-dot active" role="tab" aria-selected="true"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+  </div>
+
+  <!-- Highlight popup -->
+  <div id="hl-popup">
+    <div class="hl-dot" style="background:#fef08a" onclick="doHL('y')" title="黄色"></div>
+    <div class="hl-dot" style="background:#bbf7d0" onclick="doHL('g')" title="绿色"></div>
+    <div class="hl-dot" style="background:#bfdbfe" onclick="doHL('b')" title="蓝色"></div>
+    <div class="hl-dot" style="background:#fecdd3" onclick="doHL('p')" title="粉色"></div>
+  </div>
+
+  <!-- Notes panel -->
+  <div id="notes-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h3 style="margin:0">📌 我的笔记</h3>
+      <button onclick="toggleNotesPanel()" title="关闭"
+        style="width:28px;height:28px;border-radius:50%;border:none;background:#f3f4f6;
+               cursor:pointer;font-size:14px;color:#555;display:flex;align-items:center;
+               justify-content:center;flex-shrink:0;line-height:1">✕</button>
+    </div>
+    <div id="notes-list"></div>
+    <div class="export-row">
+      <button class="export-btn" onclick="exportHLNotes()">📄 导出为 Markdown</button>
+      <button class="export-btn" onclick="copyHLMd()">📋 复制为 Markdown</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+  </main>
+
+  <!-- Original text bilingual view -->
+  <div id="original-text" class="tab-content" style="display:none">
+
+    <article class="original-article">
+
+      <div class="original-section">
+        <h1 class="original-title">Thin Harness, Fat Skills</h1>
+        <div class="original-meta">Garry Tan · 2026-04-09 · YC Spring 2026</div>
+      </div>
+
+      <div class="original-section">
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Steve Yegge says people using AI coding agents are "10x to 100x as productive as engineers using Cursor and chat today, and roughly 1000x as productive as Googlers were back in 2005." That's a real number. I've seen it. I've lived it. But when people hear 100x, they think: better models. Smarter Claude. More parameters. That's the wrong frame entirely. The 2x people and the 100x people are using the same models. The difference is five concepts that fit on an index card.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Steve Yegge 说，使用 AI 编程代理的人「比现在用 Cursor 和聊天的工程师高效 10 到 100 倍，大约是 2005 年 Google 工程师的 1000 倍」。这是真实数字，我亲眼见过，亲身经历过。但人们听到 100 倍时，想到的是：更好的模型、更聪明的 Claude、更多参数。这完全是错误的思路。2 倍和 100 倍的人用的是同一个模型。区别在于五个可以写在一张卡片上的概念。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The Harness Is the Secret Sauce<span class="original-heading-zh">秘密武器是 Harness</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>On March 31, 2026, Anthropic accidentally shipped the entire source code for Claude Code to the npm registry. 512,000 lines. When I read it, it confirmed everything I'd been teaching at YC. The secret sauce isn't the model. It's the thing wrapping the model: the harness. Live repo context. Prompt caching. Purpose-built tools. Context bloat minimization. Structured session memory. Parallel sub-agents.</p>
+            <p>None of that is about making the model smarter. All of it is about giving the model the right context, at the right time, without drowning it in noise. That's the only question that matters. And the answer has a specific shape. I call it <strong>thin harness, fat skills</strong>.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>2026 年 3 月 31 日，Anthropic 不小心把 Claude Code 的全部源代码发布到了 npm。51.2 万行代码。我读完之后，它证实了我在 YC 教的一切。秘密武器不是模型本身，而是包裹模型的那层东西：harness（框架）。实时仓库上下文、Prompt 缓存、专用工具、上下文膨胀最小化、结构化会话记忆、并行子代理。</p>
+            <p>这些都不是为了让模型更聪明，而是在正确的时间给模型正确的上下文，不被噪音淹没。这是唯一重要的问题。答案有一个特定形状，我称之为 <strong>thin harness, fat skills</strong>（瘦框架，胖技能）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Five Definitions<span class="original-heading-zh">五个定义</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>The bottleneck is never the model's intelligence. The bottleneck is whether the model understands your schema. Models already know how to reason, synthesize, and write code. They fail because they don't know your data. Five definitions fix this.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>瓶颈从来不是模型的智商，瓶颈是模型是否理解你的数据结构。模型已经知道怎么推理、综合和写代码。它们失败是因为不了解你的数据。五个定义能解决这个问题。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Definition 1: Skill File<span class="original-heading-zh">定义一：Skill File（技能文件）</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A skill file is a reusable markdown procedure that teaches the model HOW to do something. Not WHAT to do. The user supplies the specifics. The skill supplies the process.</p>
+            <p><strong>Markdown is actually code.</strong> A skill file is a more perfect encapsulation of capability than rigid source code, because it describes process, judgment, and context in the language the model already thinks in.</p>
+            <p>On the left is a skill called <code>/investigate</code>. Seven steps: scope the dataset, build a timeline, diarize every document, synthesize, argue both sides, cite sources. It takes three parameters: TARGET, QUESTION, and DATASET.</p>
+            <p>On the right are two completely different invocations of the same skill. One points at Dr. Sarah Chen and 2.1 million discovery emails, asking whether a safety scientist was silenced. The other points at Pacific Corporate Services and FEC filings, asking whether shell companies are coordinating campaign donations.</p>
+            <p>Same skill. Same seven steps. Same markdown file. In one case it's a medical research analyst. In the other it's a forensic investigator. The skill describes a process of judgment. The invocation supplies the world.</p>
+            <p><strong>This is the key insight most people miss: a skill file works like a method call.</strong> It takes parameters. You invoke it with different arguments. The same procedure produces radically different capabilities depending on what you pass in. This is not prompt engineering. This is software design, using markdown as the programming language and human judgment as the runtime.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Skill File 是一个可复用的 Markdown 流程，教模型<strong>如何</strong>做某事，而不是做<strong>什么</strong>。用户提供具体内容，Skill 提供流程。</p>
+            <p><strong>Markdown 其实就是代码。</strong> Skill File 比刚性源代码更完美地封装了能力，因为它用模型已经「思考」的语言描述了流程、判断力和上下文。</p>
+            <p>左边是一个叫 <code>/investigate</code> 的 Skill。七个步骤：界定数据集、建立时间线、逐份文档做 Diarize、综合分析、正反两面论证、标注来源。它接受三个参数：TARGET、QUESTION 和 DATASET。</p>
+            <p>右边是同一个 Skill 的两次完全不同的调用。一次指向 Dr. Sarah Chen 和 210 万封邮件，问一位安全科学家是否被噤声。另一次指向 Pacific Corporate Services 和 FEC 档案，问空壳公司是否在协调竞选捐款。</p>
+            <p>同一个 Skill。同样的七个步骤。同一个 Markdown 文件。一个场景是医学研究分析师，另一个是法证调查员。Skill 描述了一个判断过程，调用时提供具体的世界。</p>
+            <p><strong>这是大多数人忽略的关键洞察：Skill File 就像一个方法调用。</strong>它接受参数。你用不同的参数调用它。同样的流程因传入内容不同而产出截然不同的能力。这不是 prompt 工程，这是软件设计——用 Markdown 做编程语言，用人类判断力做运行时。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Definition 2: Harness<span class="original-heading-zh">定义二：Harness（框架）</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>The harness is the program that runs the LLM. It does four things: runs the model in a loop, reads and writes your files, manages context, and enforces safety. That's the "thin."</p>
+            <p>The anti-pattern is a fat harness with thin skills: 40+ tool definitions eating half the context window. God tools with 2 to 5 second MCP round-trips. REST API wrappers that turn every endpoint into a tool. 3x the tokens, 3x the latency, 3x the failure rate.</p>
+            <p>What you should build instead: a Playwright CLI that does each browser operation in 100 milliseconds. Compare: Chrome MCP takes 15 seconds for screenshot + find + click + wait + read. Playwright CLI takes 200 milliseconds for screenshot + assert. 75x faster. Software doesn't have to be precious anymore. Build exactly what you need.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Harness 是运行 LLM 的程序。它做四件事：循环运行模型、读写你的文件、管理上下文、执行安全策略。这就是「瘦」的含义。</p>
+            <p>反模式是胖框架配瘦技能：40 多个工具定义吃掉一半上下文窗口。「上帝工具」每次 MCP 往返要 2 到 5 秒。REST API 包装器把每个端点都变成工具。3 倍的 token、3 倍的延迟、3 倍的失败率。</p>
+            <p>你应该做的是：一个 Playwright CLI，每个浏览器操作只需 100 毫秒。对比：Chrome MCP 截图+查找+点击+等待+读取要 15 秒。Playwright CLI 截图+断言只要 200 毫秒。快 75 倍。软件不需要再那么讲究了。只做你需要的。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Definition 3: Resolver<span class="original-heading-zh">定义三：Resolver（上下文路由）</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A resolver is a routing table for context. When task type X appears, load document Y first.</p>
+            <p>Skills say HOW. Resolvers say WHAT to load WHEN. A developer changes a prompt. Without the resolver, they ship it. With the resolver, the model reads <code>docs/EVALS.md</code> first, which says: run the eval suite, compare scores, if accuracy drops more than 2%, revert and investigate. The developer didn't know the eval suite existed. The resolver loaded the right context at the right moment.</p>
+            <p>Claude Code has a built-in resolver. Every skill has a description field, and the model matches user intent to skill descriptions automatically. You never have to remember <code>/ship</code> exists. The description IS the resolver. It's like Clippy. Except it actually works.</p>
+            <p>A confession: my CLAUDE.md was 20,000 lines. Every single thing I ran across went in there. Every quirk, every pattern, every lesson. Completely ridiculous. The model's attention degraded. Claude Code literally told me to cut it back. The fix: about 200 lines. Just pointers to documents. The resolver loads the right one when it matters.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 是上下文的路由表。当任务类型 X 出现时，先加载文档 Y。</p>
+            <p>Skill 说「怎么做」，Resolver 说「什么时候加载什么」。一个开发者修改了 prompt。没有 Resolver，他直接发布。有 Resolver，模型先读 <code>docs/EVALS.md</code>，上面写着：运行 eval 测试套件，比较分数，如果准确率下降超过 2%，回退并调查。开发者根本不知道 eval 套件的存在。Resolver 在正确的时刻加载了正确的上下文。</p>
+            <p>Claude Code 有内置的 Resolver。每个 Skill 都有一个描述字段，模型会自动匹配用户意图和 Skill 描述。你永远不需要记住 <code>/ship</code> 命令的存在。描述本身就是 Resolver。就像 Clippy，但这次真的好用。</p>
+            <p>坦白说：我的 CLAUDE.md 曾有 20,000 行。我遇到的每件事都扔进去了——每个怪癖、每个模式、每个教训。完全荒谬。模型的注意力退化了。Claude Code 直接告诉我要缩减。解决方案：大约 200 行，只是指向文档的指针。Resolver 在需要时加载正确的文档。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Definition 4: Latent vs. Deterministic<span class="original-heading-zh">定义四：潜在空间 vs 确定性</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Every step in your system is one or the other.</p>
+            <p><strong>Latent space</strong> is where intelligence lives. The model reads, interprets, decides. Judgment. Synthesis. Pattern recognition.</p>
+            <p><strong>Deterministic</strong> is where trust lives. Same input, same output. Every time. SQL. Code. Numbers.</p>
+            <p>An LLM can seat 8 people at a dinner table. Ask it to seat 800 and it will hallucinate a seating chart that looks plausible but is completely wrong. That's a deterministic problem forced into latent space. The worst systems put the wrong work on the wrong side.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>你系统中的每一步要么是这个，要么是那个。</p>
+            <p><strong>潜在空间（Latent Space）</strong>是智能住的地方。模型阅读、解读、做决定。判断力、综合分析、模式识别。</p>
+            <p><strong>确定性（Deterministic）</strong>是信任住的地方。相同输入，相同输出。每一次都是。SQL、代码、数字。</p>
+            <p>LLM 可以给 8 个人排座位。但让它给 800 人排座位，它会幻觉出一个看起来合理但完全错误的座位表。这是把确定性问题强塞进了潜在空间。最差的系统就是把错误的工作放在了错误的一边。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Definition 5: Diarization<span class="original-heading-zh">定义五：Diarization（结构化理解）</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>The model reads everything about a subject and writes a structured profile. Read 50 documents, produce 1 page of judgment.</p>
+            <p>No SQL query produces this. No RAG pipeline produces this. The model has to actually read, hold contradictions in mind, notice what changed and when, and write structured intelligence. This is what makes AI useful for real knowledge work.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>模型阅读一个主题的全部资料，输出一份结构化档案。读 50 份文档，产出 1 页判断。</p>
+            <p>没有任何 SQL 查询能产出这种结果。没有任何 RAG 管道能做到。模型必须真正阅读，在脑中同时持有矛盾信息，注意到什么变了、什么时候变的，然后写出结构化的情报。这才是 AI 对真正知识工作有用的地方。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The Architecture<span class="original-heading-zh">三层架构</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Three layers:</p>
+            <p><strong>Fat skills</strong> on top. Markdown procedures that encode judgment, process, and domain knowledge. This is where 90% of the value lives.</p>
+            <p><strong>Thin CLI harness</strong> in the middle. About 200 lines. JSON in, text out. Read-only by default. CLI first, add MCP later.</p>
+            <p><strong>Your app</strong> on the bottom. QueryDB. ReadDoc. Search. Timeline. The deterministic foundation.</p>
+            <p>Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Keep the harness THIN.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>三层：</p>
+            <p>最上层是<strong>胖技能（Fat Skills）</strong>。用 Markdown 编写的流程，编码了判断力、过程和领域知识。90% 的价值在这一层。</p>
+            <p>中间层是<strong>瘦 CLI 框架（Thin Harness）</strong>。大约 200 行代码。JSON 输入，文本输出。默认只读。先 CLI，后 MCP。</p>
+            <p>最底层是<strong>你的应用</strong>。查数据库、读文档、搜索、时间线。确定性的基础层。</p>
+            <p>智能往上推进技能层，执行往下推进确定性工具层，中间的框架保持极瘦。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The System That Learns: YC Startup School<span class="original-heading-zh">自学习系统：YC 创业学校</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Let me show you all five definitions working together. Not in theory. In an actual system we're building at YC.</p>
+            <p>Chase Center. July 2026. 6,000 founders. Each one has a structured application, questionnaire answers, transcripts from 1:1 advisor chats, and public signals: X posts, GitHub commits, Claude Code transcripts showing how fast they ship.</p>
+            <p>The traditional approach: a program team of 15 reads applications, makes gut calls, updates a spreadsheet. It works at 200 founders. It breaks at 6,000.</p>
+            <p>No human can hold 6,000 profiles in working memory and notice that the three best candidates for the infrastructure-for-AI-agents cohort are a dev tools founder in Lagos, a compliance founder in Singapore, and a CLI-tooling founder in Brooklyn who all described the same pain point in different words during their 1:1 chats.</p>
+            <p>The model can.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>让我展示五个定义如何协同工作。不是理论，而是我们在 YC 正在搭建的实际系统。</p>
+            <p>Chase Center。2026 年 7 月。6,000 个创始人。每人有结构化申请表、问卷答案、1:1 顾问聊天记录，以及公开信号：X 推文、GitHub commits、Claude Code 使用记录（展示他们发版速度）。</p>
+            <p>传统方法：15 人的项目团队阅读申请、凭直觉判断、更新电子表格。200 个创始人时还行，6,000 个时就崩了。</p>
+            <p>没有人能在工作记忆中同时持有 6,000 份档案，并注意到「AI 代理基础设施」组的三个最佳候选人是拉各斯的一个开发工具创始人、新加坡的一个合规创始人、和布鲁克林的一个 CLI 工具创始人——他们在各自的 1:1 聊天中用不同的词描述了同一个痛点。</p>
+            <p>模型可以。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h3 class="original-heading">Step 1: Enrich Every Founder<span class="original-heading-zh">第一步：充实每个创始人档案</span></h3>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>The <code>/enrich-founder</code> skill: pull all sources, run enrichments, diarize, highlight what they SAY vs what they're ACTUALLY BUILDING. On the right, the deterministic calls: SQL to find stale profiles, GitHub stats, browser test on the demo URL, social signal pulls, CrustData for company intel.</p>
+            <p>Cron runs nightly at 2am. 6,000 profiles, every night, always fresh.</p>
+            <p>The diarization output catches things no keyword search would find:</p>
+            <pre><code>FOUNDER: Maria Santos
+COMPANY: Contrail (contrail.dev)
+SAYS: "Datadog for AI agents"
+ACTUALLY BUILDING: 80% of commits are in billing module.
+  She's building a FinOps tool disguised as observability.</code></pre>
+            <p>"SAYS" vs "ACTUALLY BUILDING." That requires reading the GitHub commit history, the application, and the advisor transcript and holding all three in mind at once.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p><code>/enrich-founder</code> 技能：拉取所有来源、运行数据充实、做 Diarize、高亮对比「他们说的」和「实际在做的」。右侧是确定性调用：SQL 查找过期档案、GitHub 统计、浏览器测试 demo URL、社交信号拉取、CrustData 获取公司情报。</p>
+            <p>Cron 每晚凌晨 2 点运行。6,000 份档案，每晚更新，永远保持最新。</p>
+            <p>Diarization 的输出能发现任何关键词搜索都找不到的东西：</p>
+            <pre><code>创始人：Maria Santos
+公司：Contrail (contrail.dev)
+声称："AI 代理的 Datadog"
+实际在做：80% 的 commits 在账单模块。
+  她在做一个伪装成可观测性的 FinOps 工具。</code></pre>
+            <p>「声称」vs「实际在做」。这需要同时阅读 GitHub 提交历史、申请表和顾问聊天记录，并在脑中同时持有这三者。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h3 class="original-heading">Step 2: Match 6,000 Founders<span class="original-heading-zh">第二步：匹配 6,000 个创始人</span></h3>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>This is where skill-as-method-call really shines. Three invocations:</p>
+            <p><code>/match-breakout</code>: 1,200 founders, cluster by sector affinity, 30 per room. Embed + deterministic assign.</p>
+            <p><code>/match-lunch</code>: 600 founders, serendipity matching (cross-sector), 8 per table, no repeats. The LLM invents the themes, then assigns.</p>
+            <p><code>/match-live</code>: whoever is in the zone, nearest-neighbor embedding, real-time at 200ms, 1:1 pairs, not already met.</p>
+            <p>Same skill. Three invocations. Three completely different matching strategies. Different parameters, different strategies, different group sizes. The skill describes the process. The arguments shape the output.</p>
+            <p>And the model's judgment calls: "Santos and Oram are both AI infra, but they're not competitors. Santos is cost attribution, Oram is orchestration. Put them in the same group." And: "Kim applied as 'developer tools' but his 1:1 transcript reveals he's building compliance automation for SOC2. Move him to FinTech/RegTech."</p>
+            <p>No embedding captures the Kim reclassification. No algorithm can do it. The model has to read the entire profile.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>这是「Skill 即方法调用」真正闪光的地方。三次调用：</p>
+            <p><code>/match-breakout</code>：1,200 个创始人，按行业亲和度聚类，每间 30 人。嵌入 + 确定性分配。</p>
+            <p><code>/match-lunch</code>：600 个创始人，随机匹配（跨行业），每桌 8 人，不重复。LLM 发明主题，然后分配。</p>
+            <p><code>/match-live</code>：在场的人，最近邻嵌入，200 毫秒实时匹配，1:1 配对，不能是已见过的人。</p>
+            <p>同一个 Skill。三次调用。三种完全不同的匹配策略。不同参数，不同策略，不同组大小。Skill 描述流程，参数塑造输出。</p>
+            <p>模型的判断：「Santos 和 Oram 都是 AI 基础设施，但他们不是竞争对手。Santos 做成本归因，Oram 做编排。把他们放同一组。」还有：「Kim 申请时写的是"开发工具"，但 1:1 聊天记录显示他在做 SOC2 合规自动化。把他移到 FinTech/RegTech。」</p>
+            <p>没有任何嵌入能捕捉到 Kim 的重新分类。没有算法能做到。模型必须阅读完整档案。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h3 class="original-heading">Step 3: The Self-Learning Loop<span class="original-heading-zh">第三步：自学习循环</span></h3>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>After the event, the <code>/improve</code> skill reads NPS surveys, diarizes the "OK" responses (not the bad ones, the mediocre ones), and extracts patterns. Then it proposes new rules and writes them back into the matching skills:</p>
+            <pre><code>When attendee says "AI infrastructure"
+    but startup is 80%+ billing code:
+    -> Classify as FinTech, not AI Infra.
+
+When two attendees in same group
+    already know each other:
+    -> Penalize proximity.
+       Prioritize novel introductions.</code></pre>
+            <p>These rules get written back into the skill file. Next run uses them automatically. The skill rewrites itself.</p>
+            <p>July event: 12% "OK" ratings. Next event: 4%. The skill file learned what "OK" actually meant.</p>
+            <p>Same pattern as every other domain: retrieve, read, diarize, count, synthesize. Then: survey, investigate, diarize, rewrite the skill. It transfers everywhere.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>活动结束后，<code>/improve</code> 技能读取 NPS 调查，对「还行」的反馈做 Diarize（不是差评，是那些平淡的评价），提取模式。然后提出新规则，写回匹配技能：</p>
+            <pre><code>当参与者说"AI 基础设施"
+    但创业项目 80%+ 是账单代码：
+    -> 分类为 FinTech，不是 AI 基础设施。
+
+当同组两个参与者已经认识：
+    -> 降低亲近度权重。
+       优先安排新的社交。</code></pre>
+            <p>这些规则被写回 Skill File。下次运行自动使用。技能自己重写自己。</p>
+            <p>七月活动：12%「还行」评分。下次活动：4%。Skill File 学会了「还行」到底意味着什么。</p>
+            <p>和其他所有领域一样的模式：检索、阅读、diarize、统计、综合。然后：调查、diarize、重写技能。到处通用。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">OpenClaw: Where the Skills Live<span class="original-heading-zh">OpenClaw：技能生存的地方</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>I want to tell you about one more harness. Not for coding. For everything else.</p>
+            <p>I run a personal AI agent on OpenClaw. It has a persona, knows who I am, and maintains a knowledge base of thousands of interconnected files. But the thing that makes it work is the exact same principle. Thin harness, fat skills.</p>
+            <p>I tweeted about this a few days ago:</p>
+            <blockquote>You are not allowed to do one-off work. If I ask you to do something and it's the kind of thing that will need to happen again, you must: do it manually the first time on 3 to 10 items. Show me the output. If I approve, codify it into a skill file. If it should run automatically, put it on a cron.</blockquote>
+            <blockquote>The test: if I have to ask you for something twice, you failed.</blockquote>
+            <p>That resonated: a thousand likes, twenty-five hundred bookmarks. People thought it was a prompt engineering trick. It's not. It's the same architecture.</p>
+            <p>Claude Code is the best harness for coding. OpenClaw is the best harness for everything else: email, calendar, meetings, people, research, alerts. Same principle. Thin harness. Fat skills. The skills are method calls. The parameters change. The process stays.</p>
+            <p>Every skill I write is a permanent upgrade. It never degrades. It never forgets. It runs at 3 AM while I sleep. And when the next model drops, every skill instantly gets better, because the judgment in the latent steps improves while the deterministic steps stay perfectly reliable.</p>
+            <p>That's how you get Yegge's 10x to 100x. Not a smarter model. Fat skills, thin harness, and the discipline to codify everything.</p>
+            <p>The system compounds. Build it once. It runs forever.</p>
+            <p>Five definitions. Three layers. One principle. Thin harness, fat skills.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我想告诉你另一个框架。不是用来写代码的，而是用来做其他一切的。</p>
+            <p>我在 OpenClaw 上运行一个个人 AI 代理。它有人设，知道我是谁，维护着数千个相互关联的文件组成的知识库。但让它真正好用的是完全相同的原则：瘦框架，胖技能。</p>
+            <p>我几天前发了条推：</p>
+            <blockquote>你不许做一次性工作。如果我让你做一件事，而且这种事以后还会发生，你必须：先手动做 3 到 10 次，给我看结果。如果我批准，编码成 Skill File。如果它应该自动运行，放到 cron 上。</blockquote>
+            <blockquote>检验标准：如果我不得不问你两次同样的事，你就失败了。</blockquote>
+            <p>这条推引起了共鸣：一千个赞，两千五百个收藏。人们以为这是 prompt 技巧。不是。这是同一套架构。</p>
+            <p>Claude Code 是写代码的最佳框架。OpenClaw 是做其他一切的最佳框架：邮件、日历、会议、人脉、研究、提醒。同样的原则。瘦框架，胖技能。技能就是方法调用。参数变化，流程不变。</p>
+            <p>我写的每一个技能都是永久升级。它不会退化、不会遗忘，凌晨三点在我睡觉时运行。当下一个模型发布时，每个技能会立刻变强——因为潜在步骤中的判断力提升了，而确定性步骤依然完全可靠。</p>
+            <p>这就是如何达到 Yegge 说的 10 倍到 100 倍。不是更聪明的模型，而是胖技能、瘦框架，以及把一切编码化的纪律。</p>
+            <p>系统会复利增长。构建一次，永久运行。</p>
+            <p>五个定义。三层架构。一个原则。瘦框架，胖技能。</p>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>
+
+  <section class="module" id="big-question" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <!-- Compact hero -->
+      <div class="hero-top-row" style="margin-bottom: var(--space-6);">
+        <div class="hero-title-block">
+          <h1 class="hero-title">Thin Harness, Fat Skills</h1>
+          <p class="hero-subtitle">瘦框架，胖技能：AI 生产力的真正秘密</p>
+        </div>
+        <div class="hero-info">
+          <span class="hero-author">Garry Tan · Y Combinator CEO · 2026</span>
+          <div class="hero-tags">
+            <span class="hero-tag">AI Agent</span>
+            <span class="hero-tag">Claude Code</span>
+            <span class="hero-tag">Skill File</span>
+            <span class="hero-tag">工程架构</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-header animate-in">
+        <span class="module-number">01</span>
+        <h2 class="module-title">核心问题</h2>
+        <p class="module-subtitle">为什么同样的 AI 模型，有人 2 倍效率，有人 100 倍？</p>
+      </div>
+
+      <div class="chat-window animate-in" id="chat-big-question">
+        <div class="chat-messages">
+          <div class="chat-message chat-message-right" data-sender="dev" style="display:none">
+            <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+            <div class="chat-bubble">我用 Claude 写代码已经很快了，但看到有人说自己 60 天写了 60 万行代码……这怎么可能？</div>
+          </div>
+          <div class="chat-message" data-sender="garry" style="display:none">
+            <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+            <div class="chat-bubble">2 倍和 100 倍的人用的是<span class="term" data-definition="同一个基础模型（如 Claude Sonnet），不同的使用方式导致截然不同的产出。">同一个模型</span>。差别不在模型智商，在于你怎么「包装」它。</div>
+          </div>
+          <div class="chat-message chat-message-right" data-sender="dev" style="display:none">
+            <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+            <div class="chat-bubble">包装？你是说 prompt 技巧？</div>
+          </div>
+          <div class="chat-message" data-sender="garry" style="display:none">
+            <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+            <div class="chat-bubble">不是 prompt 技巧。是<span class="term" data-definition="Harness：运行 LLM 的程序框架，负责循环执行、读写文件、管理上下文、安全约束。">架构设计</span>。五个概念，写在一张卡片上就够了——Skill File、Harness、Resolver、Latent vs Deterministic、Diarization。</div>
+          </div>
+        </div>
+
+        <div class="chat-typing" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+        </div>
+
+        <div class="chat-controls">
+          <button class="chat-next-btn">下一条 →</button>
+          <button class="chat-all-btn">全部显示</button>
+          <button class="chat-reset-btn">重置</button>
+          <span class="chat-progress"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="module" id="architecture" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">02</span>
+        <h2 class="module-title">三层架构：先看全景</h2>
+        <p class="module-subtitle">智能往上推，执行往下推，中间保持薄</p>
+      </div>
+
+      <!-- Three Layer Architecture — Flowchart -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">架构全景</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>Garry 把 AI 系统拆成三层。核心思想是：<strong>把最需要智能的部分放最上面，最需要精确的部分放最下面，中间只放一个「传话的」</strong>。</p>
+          </div>
+        </div>
+        <div class="flowchart" style="margin-top: var(--space-4);">
+          <div class="flowchart-node fat-skill" style="width: 90%; max-width: 400px;">
+            <strong>Fat Skills — 大脑</strong><small>理解意图 · 做决策 · 处理模糊任务<br>90% 的价值在这一层</small>
+          </div>
+          <div class="flowchart-arrow"><span class="flowchart-label">发出指令 ↓</span></div>
+          <div class="flowchart-node thin-harness" style="width: 70%; max-width: 300px;">
+            <strong>Thin Harness — 翻译官</strong><small>~200 行代码 · 只负责传话<br>把 AI 的指令翻译给工具，把工具的结果翻译给 AI</small>
+          </div>
+          <div class="flowchart-arrow"><span class="flowchart-label">调用工具 ↓ 返回结果 ↑</span></div>
+          <div class="flowchart-node deterministic" style="width: 90%; max-width: 400px;">
+            <strong>Your App — 手脚</strong><small>只负责执行，不做思考<br>SQL 查询 · 读文件 · 搜索 · API 调用</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer-by-layer explanation -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">逐层解释</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第一层：Fat Skills（智能层）</h4>
+              <p><strong>内容：</strong>用 Markdown 写的技能文件，包含 Skill File、Resolver、Diarization 这些概念（后面逐个讲）。</p>
+              <p style="margin-top: var(--space-2);"><strong>职责：</strong>理解用户意图、做决策、处理模糊任务——这些是代码做不了的，必须靠大模型的判断力。</p>
+              <p style="margin-top: var(--space-2);"><strong>地位：</strong>这就是「大脑」，90% 的价值在这一层。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第二层：Thin Harness（中间层）</h4>
+              <p><strong>Thin（薄）：</strong>代码量极少（~200 行），不包含任何业务逻辑。</p>
+              <p style="margin-top: var(--space-2);"><strong>Harness（线束）：</strong>包裹在底层工具外面的一层包装器。</p>
+              <p style="margin-top: var(--space-2);"><strong>它只做一件事：传话。</strong>把第一层 AI 的指令（JSON 格式）翻译给第三层的工具；把第三层工具返回的结果（查询数据、文件内容）打包成文字发回给第一层。</p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">总结：它是「翻译官 + 调度员」。不干活，只传话。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第三层：Your App（工具层）</h4>
+              <p><strong>内容：</strong>SQL 查询、文件读写、搜索、API 调用这些确定性工具。</p>
+              <p style="margin-top: var(--space-2);"><strong>职责：</strong>提供精确结果。查数据库就是查数据库，读文件就是读文件。</p>
+              <p style="margin-top: var(--space-2);"><strong>地位：</strong>这是「手脚」，只负责执行指令，不做思考。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurant analogy -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">类比：餐厅怎么运作？</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Keep the harness THIN."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">翻译</div>
+            <p>智能往上推进技能层，执行往下推进工具层，中间的框架保持极薄。</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-6);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">🧑‍🍳</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>总厨 = Fat Skills</h4>
+              <p>「我要一份加辣的宫保鸡丁。」——理解需求、做决策。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2);">🧾</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>服务员 = Thin Harness</h4>
+              <p>把总厨的话变成系统单（JSON in）：<code>{"菜": "宫保鸡丁", "辣度": "加辣"}</code>，传给后厨。后厨端出菜后，服务员端给顾客并说（text out）：「您的宫保鸡丁好了。」</p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">服务员不做饭，不点菜——只传话。这就是为什么它只需要 200 行代码。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">🔪</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>后厨 = Your App</h4>
+              <p>看到单子：切菜、炒菜。机械执行，确定性结果。</p>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block animate-in" style="margin-top: var(--space-6);">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-success);">
+            <p><strong>这个设计的精髓：解耦。</strong>不管后厨从煤气灶换成电磁炉（MySQL → PostgreSQL），服务员只需要改一下传菜方式，总厨的菜谱（Skill File）完全不用动。AI 只管思考，不需要知道数据库怎么查。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 concepts preview -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">5 个概念，先有印象</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>接下来每个模块会深入讲一个概念。先用一句话建立印象：</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-4);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent); font-size: 0.7rem;">SK</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Skill File（技能文件）</h4>
+              <p>用 Markdown 写成的<strong>可复用流程</strong>——教 AI「怎么做」，像函数一样传参调用。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2); font-size: 0.7rem;">TH</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Thin Harness（瘦框架）</h4>
+              <p>运行模型的<strong>最小包装层</strong>，只做循环、读写、上下文、安全四件事，其余全部交给 Skill。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3); font-size: 0.7rem;">RS</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver（上下文路由）</h4>
+              <p>一张<strong>自动触发规则表</strong>——当任务类型 X 出现时，自动加载文档 Y，让模型在开口前就有正确上下文。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4); font-size: 0.7rem;">LD</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Latent vs Deterministic</h4>
+              <p>AI 系统里的任务分两类：</p>
+              <p style="margin-top: var(--space-2);">
+                <strong>Deterministic（确定性任务）</strong>= 代码能算清楚的事。比如「这个创始人有多少条 GitHub commit」——查一下就有精确答案，不需要「理解」。
+              </p>
+              <p style="margin-top: var(--space-2);">
+                <strong>Latent（大模型理解任务）</strong>= 代码算不出来、必须靠大模型去「读懂」的事。比如「这个创始人说的和实际在做的一致吗」——没有固定答案，需要读懂语义、综合判断。
+              </p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">
+                最常见的错误：把「代码能算清楚的事」扔给大模型——比如让 AI 给 800 人排座位，它会给你一张看起来合理但完全错误的座位表。
+              </p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success); font-size: 0.7rem;">DZ</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Diarization（结构化理解）</h4>
+              <p>读 50 份文档，输出 1 页判断——发现「他说的」和「他实际在做的」之间的矛盾，这是 SQL 和关键词搜索做不到的。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it all connects with YC example -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">实际运作：YC 创始人分析系统</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>这 5 个概念协同工作的样子：</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-4);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>用户输入意图</h4>
+              <p>「帮我分析这个创始人的背景」</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver 自动路由 → 调用 Skill File</h4>
+              <p>系统检测到「分析创始人」任务，自动加载 <code>/enrich-founder</code> 技能文件，按步骤调用 SQL、GitHub API、浏览器等确定性工具收集数据。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Diarization：AI 综合阅读，发现矛盾</h4>
+              <p>AI 完整阅读申请表 + 聊天记录 + GitHub 提交历史，输出：<code>SAYS: "Datadog for AI agents"</code> vs <code>ACTUALLY BUILDING: 80% commits in billing</code></p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">4</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Latent ↔ Deterministic 各司其职</h4>
+              <p>「言行是否一致」——需要理解力，交给 AI（Latent）判断。「共有多少条 commit」——需要精确结果，交给代码（Deterministic）统计。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="skill-files" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">03</span>
+        <h2 class="module-title">Skill File：Markdown 即代码</h2>
+        <p class="module-subtitle">一个技能文件，就像一个函数调用</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Skill File 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 给自己的 AI 代理定了一条规则：<strong>「如果我不得不问你两次同样的事，你就失败了。」</strong></p>
+            <p>没有 Skill File 的人每天都在「问两次」——每次让 AI 做代码审查，都要重新解释「先检查安全漏洞，再看代码风格，最后写总结」。这些指令散落在聊天记录里，下次打开新对话又得重来。</p>
+            <p>Skill File 解决的就是这个问题：<strong>把你的工作流程写成一份 Markdown 文件，AI 永远记住，永远按同样的标准执行。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"A skill file is a reusable markdown procedure that teaches the model HOW to do something. Not WHAT to do. The user supplies the specifics. The skill supplies the process."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Skill File：用 Markdown 编写的可复用工作流程。教 AI「怎么做」，而不是「做什么」。像函数一样接受参数，同一个流程可以产出完全不同的结果。">Skill File</span> 教模型<strong>怎么做</strong>（HOW），用户提供<strong>做什么</strong>（WHAT）。同一个 Skill，传入不同的参数，就变成完全不同的能力。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: /investigate -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：同一个 /investigate，两个世界</h3>
+        <div class="flowchart">
+          <div class="flowchart-node highlight">
+            /investigate<small>7 个步骤：界定数据集 → 建立时间线 → 逐份 Diarize → 综合 → 正反论证 → 标注来源<br>参数：TARGET · QUESTION · DATASET</small>
+          </div>
+          <div class="flowchart-arrow"></div>
+          <div class="flowchart-row">
+            <div class="flowchart-node fat-skill">
+              调用 #1<small>TARGET: Dr. Sarah Chen<br>DATASET: 210 万封邮件<br>QUESTION: 安全科学家被压制了吗？<br>→ 医学研究分析师</small>
+            </div>
+            <div class="flowchart-node fat-skill">
+              调用 #2<small>TARGET: Pacific Corp<br>DATASET: FEC 选举档案<br>QUESTION: 空壳公司协调捐款？<br>→ 法务调查员</small>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>同一个 Markdown 文件，同样的七个步骤。传入医学数据，它是研究分析师；传入选举档案，它是法证调查员。<strong>这不是 prompt 工程，这是软件设计</strong>——用 Markdown 做编程语言，用人类判断力做运行时。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key insight -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">关键洞察</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Markdown is actually code. A skill file is a more perfect encapsulation of capability than rigid source code, because it describes process, judgment, and context in the language the model already thinks in."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p>传统编程用 Python、JavaScript。但 AI 模型的「母语」是自然语言。Skill File 用模型最流利的语言写工作手册，描述的不仅是步骤，还有<strong>判断标准</strong>——什么时候该深挖，什么时候该放弃。而且当更强的模型发布时，<strong>所有 Skill 自动变强</strong>，因为判断力的运行时升级了。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header">
+          <h4>深度思考</h4>
+        </div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你每周重复做的一项 AI 工作流是什么？试着把它写成一个 Skill File——列出步骤、参数、判断标准。</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>有人说「Skill File 就是高级 prompt，没什么新的」。你同意吗？提示：考虑可复用性、参数化、和模型升级后的表现变化。</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-skill">
+        <div class="quiz-question-block" data-correct="C"
+             data-explanation-right="没错！Skill File 描述的是「过程」，参数决定「世界」。同一个流程用在不同数据上，就变成了不同的能力。"
+             data-explanation-wrong="Skill File 的核心不是模板或 prompt——它是一个可复用的「过程描述」，像函数一样接受参数。">
+          <p class="quiz-question">一个 /investigate Skill File 被用来分析医学邮件和选举档案，产生完全不同的结果。这最像下面哪种情况？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 同一个 AI 聊天窗口回答不同问题</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 同一个模板填入不同内容</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 同一个函数传入不同参数，执行相同逻辑</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 两个不同的 AI 模型各自工作</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-skill')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-skill')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="thin-harness" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">04</span>
+        <h2 class="module-title">Thin Harness：少即是多</h2>
+        <p class="module-subtitle">框架越瘦，AI 越强</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Thin Harness 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 描述了一个常见的反模式：<strong>Fat Harness</strong>——40 多个工具定义，吃掉一半上下文窗口。每个 REST API 端点都变成一个工具，每次 MCP 调用要 2-5 秒。</p>
+            <p>结果：<strong>3 倍的 token 消耗、3 倍的延迟、3 倍的失败率。</strong>你的同事抱怨「模型太笨了」——但问题不在模型，在于框架太胖，模型的注意力被 40 个工具定义淹没了。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"The harness is the program that runs the LLM. It does four things: runs the model in a loop, reads and writes your files, manages context, and enforces safety. That's the 'thin.'"</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Harness：运行 AI 模型的外壳程序。只做四件事：循环执行、文件读写、上下文管理、安全约束。越简单越好。">Harness</span> 是包裹 AI 模型的程序。它只需要做四件事：让模型跑起来（循环）、读写文件、管理上下文、确保安全。<strong>仅此而已</strong>。多做的每一件事，都在稀释模型的注意力。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed comparison from article -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：75 倍速度差距</h3>
+        <div class="flowchart">
+          <div class="flowchart-row">
+            <div class="flowchart-node deterministic" style="min-width: 200px; border-color: var(--color-error);">
+              Chrome MCP<small>截图 + 查找 + 点击 + 等待 + 读取</small>
+              <div style="font-size: var(--text-2xl); font-weight: 800; margin-top: 8px; color: var(--color-error);">15 秒</div>
+            </div>
+            <div class="flowchart-node fat-skill" style="min-width: 200px;">
+              Playwright CLI<small>截图 + 断言</small>
+              <div style="font-size: var(--text-2xl); font-weight: 800; margin-top: 8px; color: var(--color-success);">200 ms</div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: var(--space-4);">
+            <span class="flowchart-percent">75x</span>
+            <span style="font-size: var(--text-sm); color: var(--color-text-muted); margin-left: 8px;">速度差距</span>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>Chrome MCP 是「胖框架」思路——把浏览器的每个功能都暴露成工具。Playwright CLI 是「瘦框架」思路——做一个专用的命令行工具，只做你需要的事。Garry 的原话：<strong>「软件不需要再那么讲究了。只做你需要的。」</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>检查你目前使用的 AI 工具——你能识别出它的 Harness 层吗？哪些部分可以更「瘦」？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>LangChain 的 Deep Agents 认为「harness IS the product」。Garry Tan 认为 harness 应该尽可能薄。哪个观点更有说服力？为什么？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-harness">
+        <div class="quiz-question-block" data-correct="B"
+             data-explanation-right="对！Fat Harness 的核心问题是把太多工具塞进上下文窗口，导致模型注意力被稀释。框架越胖，模型越「笨」。"
+             data-explanation-wrong="Fat Harness 的问题不是模型不够聪明，而是框架太臃肿——40 个工具定义占了一半上下文窗口，模型的注意力被稀释了。">
+          <p class="quiz-question">你的同事搭了一个 AI 工具，定义了 50 个 MCP 工具，每次操作要 3-5 秒。他抱怨「模型太笨了」。真正的问题是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 需要换一个更强的模型</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 框架太臃肿，工具定义占用了太多上下文窗口</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 需要写更好的 prompt</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. MCP 协议本身有缺陷</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-harness')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-harness')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="resolver" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">05</span>
+        <h2 class="module-title">Resolver：智能上下文路由</h2>
+        <p class="module-subtitle">在正确的时间，加载正确的知识</p>
+      </div>
+
+      <!-- 没有它会怎样 — Garry's confession -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Resolver 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 在文中坦白了自己的错误：<strong>「我的 CLAUDE.md 曾有 20,000 行。我遇到的每件事都扔进去——每个怪癖、每个模式、每个教训。完全荒谬。」</strong></p>
+            <p>结果：模型的注意力退化了。Claude Code 直接告诉他要缩减。</p>
+            <p>解决方案：砍到大约 200 行，只留指向文档的指针。<strong>Resolver 在需要时自动加载正确的文档</strong>——不再把图书馆搬给你，而是在你需要时递上那本书。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"A resolver is a routing table for context. When task type X appears, load document Y first. Skills say HOW. Resolvers say WHAT to load WHEN."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Resolver：上下文路由表。根据任务类型自动加载相关文档，确保模型在执行任务前拥有必要的背景知识。">Resolver</span> 是一张路由表：当任务类型 X 出现时，先加载文档 Y。Skill 说「怎么做」，Resolver 说「什么时候加载什么」。它不是被动等你指令，而是<strong>主动检测</strong>你在做什么，然后在你开口之前就准备好上下文。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: EVALS.md -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：开发者不知道 eval 测试的存在</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>开发者修改了一个 prompt 文件</h4>
+              <p>准备提交代码，不知道这个改动需要做什么验证</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver 检测到「prompt 修改」</h4>
+              <p>自动加载 <code>docs/EVALS.md</code>——开发者什么都不用做</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>模型读到规则</h4>
+              <p>「修改 prompt 后必须运行 eval 测试，准确率下降 &gt;2% 则回退」</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">✓</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>事故被避免</h4>
+              <p>开发者甚至不知道 eval 套件的存在——Resolver 在正确的时刻加载了正确的知识</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claude Code's built-in resolver -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">Claude Code 的内置 Resolver</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>Claude Code 已经内置了 Resolver：每个 Skill 都有一个描述字段，模型自动匹配用户意图和 Skill 描述。你永远不需要记住 <code>/ship</code> 命令——描述本身就是 Resolver。Garry 说它「就像 Clippy，但这次真的好用」。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你的项目有哪些「当 X 发生时应该先看 Y」的规则？写出 3 条 Resolver 规则。</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>Garry 把 20,000 行 CLAUDE.md 砍到 200 行。有没有可能砍得太狠？Resolver 可能遗漏什么？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-resolver">
+        <div class="quiz-question-block" data-correct="D"
+             data-explanation-right="完全正确！Resolver 的核心价值就是「按需加载」——在对的时刻提供对的上下文。把 20,000 行拆成按需加载的小文档，是 Garry 自己验证过的方案。"
+             data-explanation-wrong="问题不在模型大小或内容多少，而在于加载方式。Resolver 的做法是：拆成小文档，根据任务类型按需加载。">
+          <p class="quiz-question">你的 AI 助手有一个 15,000 行的知识库文件，但表现越来越差。最佳解决方案是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 升级到上下文窗口更大的模型</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 删掉一半内容，只保留最重要的</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 让 AI 自己决定需要读哪些部分</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 拆成多个小文档，用路由规则按需加载</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-resolver')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-resolver')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="latent-deterministic" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">06</span>
+        <h2 class="module-title">Latent vs Deterministic</h2>
+        <p class="module-subtitle">判断力 vs 确定性：谁该做什么？</p>
+      </div>
+
+      <!-- 没有它会怎样 — 800-person seating -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有这个区分会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 举了一个例子：<strong>让 AI 给 8 个人排座位，没问题。让它给 800 人排座位，它会幻觉出一个「看起来合理但完全错误」的座位表。</strong></p>
+            <p>这就是把确定性问题强塞进了潜在空间。800 人排座位需要的是约束求解算法，不是「判断力」。最糟糕的系统就是分不清哪些工作交给 AI，哪些交给代码。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Latent space is where intelligence lives. The model reads, interprets, decides. Deterministic is where trust lives. Same input, same output. Every time."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p>想象一家餐厅。<strong>主厨</strong>负责<span class="term" data-definition="Latent Space（潜在空间）：AI 模型进行推理、判断、模式识别的领域。输出取决于模型的「理解」，不完全可预测。">判断</span>——今天的鱼新不新鲜？配什么酱汁最好？<strong>收银台</strong>负责<span class="term" data-definition="Deterministic（确定性）：相同输入永远产生相同输出的操作。如数学计算、数据库查询。">确定性</span>——98 元就是 98 元，不能靠「感觉」收费。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: Kim reclassification -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：Kim 的重新分类</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>YC 系统在匹配 6,000 个创始人分组时，发现了一个只有 AI 能抓到的问题：</p>
+            <p><strong>Kim 申请时写的是「开发工具」，但 1:1 聊天记录显示他在做 SOC2 合规自动化。</strong>系统建议把他移到 FinTech/RegTech 组。</p>
+            <p>Garry 的评价：「没有任何嵌入能捕捉到 Kim 的重新分类。没有算法能做到。模型必须阅读完整档案。」</p>
+            <p>这就是 Latent 发挥作用的场景——需要<strong>理解上下文、发现矛盾、做出判断</strong>。而统计 commit 数量、计算分组人数，这些交给 Deterministic 代码。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision Framework -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">判断标准</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">?</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>需要理解、判断、综合信息？</h4>
+              <p>→ 交给 AI（Latent）：分析创始人言行是否一致、判断代码质量</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">?</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>相同输入总产生相同输出？</h4>
+              <p>→ 写成代码（Deterministic）：统计 commit 数量、SQL 查询、排座位算法</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你日常用 AI 做的 5 件事中，哪些属于 Latent（需要判断），哪些应该是 Deterministic（需要精确）？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>有人说「随着模型越来越强，Latent/Deterministic 的边界会消失」。你同意吗？800 人排座位在未来的模型上能行吗？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-latent">
+        <div class="quiz-question-block" data-correct="B"
+             data-explanation-right="没错！读 GitHub commit 并判断一个人「说的」和「做的」是否一致，这需要理解力和判断力——属于 Latent 空间。关键词搜索只能匹配文字，无法理解意图。"
+             data-explanation-wrong="关键区别：需要 AI「理解、判断、综合」的是 Latent 操作；「同样输入永远产生同样输出」的是 Deterministic 操作。Kim 的案例需要理解聊天内容的含义，不是简单匹配关键词。">
+          <p class="quiz-question">YC 系统需要判断一个创始人「说自己在做开发工具」但「实际上在做 SOC2 合规自动化」。这属于？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. Deterministic — 统计代码行数就行</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. Latent — 需要 AI 理解聊天记录的含义并做出判断</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 两者都不是 — 这应该由人类来做</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. Deterministic — 用关键词匹配就够了</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-latent')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-latent')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="diarization" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">07</span>
+        <h2 class="module-title">Diarization：结构化理解</h2>
+        <p class="module-subtitle">读 50 份文档，输出 1 页判断</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Diarization 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>YC 有 6,000 个创始人参加活动。传统方法：15 人的项目团队阅读申请、凭直觉判断、更新电子表格。200 个创始人时还行，<strong>6,000 个时就崩了</strong>。</p>
+            <p>没有人能在工作记忆中同时持有 6,000 份档案，并注意到拉各斯、新加坡和布鲁克林的三个创始人在各自的 1:1 聊天中用不同的词描述了同一个痛点。<strong>模型可以。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"The model reads everything about a subject and writes a structured profile. Read 50 documents, produce 1 page of judgment. No SQL query produces this. No RAG pipeline produces this."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Diarization：让 AI 阅读一个主题的所有资料，综合矛盾信息，输出结构化的判断档案。">Diarization</span> 是 AI 最擅长的事：完整阅读所有资料，在脑中同时持有矛盾信息，注意到什么变了、什么时候变的，然后写出结构化的判断——不是信息的罗列，而是<strong>情报</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YC Data Pipeline — Diagram -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：YC 创始人画像</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>多源数据输入</h4>
+              <p>申请表 · 问卷 · 1:1 顾问聊天记录 · X 推文 · GitHub commits · Claude Code 使用记录</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>AI 完整阅读（Latent）</h4>
+              <p>模型同时持有所有信息，注意到跨来源的矛盾和模式</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>结构化输出</h4>
+              <p><code>SAYS: "Datadog for AI agents"</code><br><code>ACTUALLY BUILDING: 80% commits in billing → FinOps tool</code></p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">4</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>每夜自动更新（Cron 2AM）</h4>
+              <p>6,000 个创始人画像，每晚刷新，永远保持最新</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison: SQL vs RAG vs Diarization -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">为什么 SQL 和 RAG 做不到？</h3>
+        <div class="flowchart">
+          <div class="flowchart-bracket">
+            <div class="flowchart-node deterministic" style="flex: 1; border-color: var(--color-error);">
+              SQL 查询<small>精确匹配关键词<br>❌ 搜不到「言行不一」</small>
+            </div>
+            <div class="flowchart-node deterministic" style="flex: 1; border-color: var(--color-error);">
+              <span class="term" data-definition="RAG（Retrieval-Augmented Generation）：先检索相关片段，再让 AI 基于片段生成回答。只看片段，不看全貌。">RAG</span> 管道<small>检索片段 + 生成<br>❌ 无法发现跨源矛盾</small>
+            </div>
+            <div class="flowchart-node fat-skill" style="flex: 1;">
+              Diarization<small>完整阅读 + 综合判断<br>✅ 发现言行不一</small>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>SQL 只能匹配关键词——搜不到「这个人说自己做监控，但实际在做账单」。RAG 检索的是片段——看不到跨来源的矛盾。<strong>只有完整阅读所有资料并综合判断，才能发现「SAYS」和「ACTUALLY BUILDING」的差距。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 3 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>选一个你了解的人（公众人物），找 3 个不同来源的信息。尝试做一次 Diarization：他们「说的」和「做的」一致吗？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>Diarization 依赖 AI 的判断力。如果 AI 判断出错——比如误读了 commit 记录的含义——后果是什么？这种方法的风险如何控制？</p>
+        </div>
+        <div class="bloom-question" data-level="6">
+          <span class="bloom-level-label" style="color:#C93B3B">创造</span>
+          <p>设计一个 Diarization 应用：输入一个求职者的简历、GitHub、LinkedIn、面试记录，输出结构化档案。写出 SAYS vs ACTUALLY 的输出格式。</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-diarize">
+        <div class="quiz-question-block" data-correct="C"
+             data-explanation-right="对！Diarization 的核心是完整阅读多个信息源，发现跨源矛盾。Kim 的重新分类需要同时阅读申请表和聊天记录，发现「声称做开发工具」和「实际做合规自动化」的矛盾。"
+             data-explanation-wrong="关键词搜索只能匹配精确文字，RAG 只看片段。要发现跨源矛盾需要完整阅读和综合判断——这就是 Diarization。">
+          <p class="quiz-question">YC 系统发现 Kim 申请表写「开发工具」，但聊天中说的是 SOC2 合规。系统建议移到 FinTech。这靠的是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 关键词搜索匹配到了「SOC2」</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. RAG 检索到了相关聊天片段</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. Diarization——AI 完整阅读了申请和聊天记录，发现跨源矛盾</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. 人工审核团队发现的</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-diarize')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-diarize')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="before-after" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">08</span>
+        <h2 class="module-title">认知转变</h2>
+        <p class="module-subtitle">读完这篇文章，你的认知会怎样改变？</p>
+      </div>
+
+      <div class="ba-grid animate-in">
+        <div class="ba-card ba-before">
+          <div class="ba-label">读之前 ❌</div>
+          <ul>
+            <li>AI 生产力取决于模型有多聪明</li>
+            <li>prompt 写得好就够了</li>
+            <li>把所有知识塞给 AI 就行</li>
+            <li>AI 擅长所有事情</li>
+            <li>工具越多越强大</li>
+          </ul>
+        </div>
+        <div class="ba-card ba-after">
+          <div class="ba-label">读之后 ✅</div>
+          <ul>
+            <li>生产力取决于<strong>架构</strong>——Harness 怎么包装模型</li>
+            <li>Skill File 是软件设计，不是 prompt 工程</li>
+            <li>按需加载（Resolver）比全部塞入好 100 倍</li>
+            <li>AI 擅长判断（Latent），代码擅长精确（Deterministic）</li>
+            <li>工具越少越快——75 倍速度差距</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">谁需要读这篇文章？</h3>
+        <div class="scenario-tags">
+          <span class="scenario-tag">用 AI 写代码但觉得「也就那样」的开发者</span>
+          <span class="scenario-tag">正在搭建 AI Agent 的团队</span>
+          <span class="scenario-tag">CLAUDE.md 越写越长、效果越来越差的用户</span>
+          <span class="scenario-tag">想理解为什么有人用 AI 100 倍生产力的好奇者</span>
+          <span class="scenario-tag">正在评估 AI 工具但不知道看什么的决策者</span>
+          <span class="scenario-tag">听过 MCP、RAG 但不确定怎么用好的工程师</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="module" id="discussion" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">09</span>
+        <h2 class="module-title">社区讨论</h2>
+        <p class="module-subtitle">支持、质疑、路线之争——帮你检验理解</p>
+      </div>
+
+      <!-- 质疑派 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">质疑：「不就是 Markdown 吗？」</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🤔</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@sherveen · Hacker News</div>
+            <p class="discussion-text bionic-target">If he weren't the CEO of YC, this wouldn't be on HN. This is not an impressive setup — it's primarily markdown files instructing Claude to adopt different personas.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「如果不是 YC CEO 发的，这根本上不了 HN。这不过是用 Markdown 文件让 Claude 扮演不同角色。」</p>
+            <p>这是最常见的质疑。回想模块 03 的问题：Skill File 和「高级 prompt」的区别到底在哪？如果你现在能说出<strong>参数化、可复用性、模型升级后自动变强</strong>这三点，说明你已经超越了这个批评者的理解。</p>
+          </div>
+        </div>
+
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">📊</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@the_af · Hacker News</div>
+            <p class="discussion-text bionic-target">Measuring progress in LoC is not something that is done anymore because it's a bad metric. 600,000 lines in 60 days tells us nothing about the quality or value of the output.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「用代码行数衡量进度早就过时了。60 天 60 万行什么都说明不了。」</p>
+            <p>这个批评是对的——LoC 确实不是好指标。但 Garry 真正在说的不是「我写了很多代码」，而是<strong>架构设计（Harness 怎么包装模型）决定了产出效率的量级差异</strong>。质量和数量是两个问题。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实测派 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">实测：「有的好用，有的一般」</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">⚡</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@madrox · Hacker News</div>
+            <p class="discussion-text bionic-target">Tested the system — the CEO skill was less effective, but the browser automation approach offered real advantages over Claude's built-in tools. The structured review skills uncovered legitimate XSS vulnerabilities.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「实测了——CEO skill 效果一般，但浏览器自动化确实比 Claude 内置工具有优势。结构化审查 skill 发现了真实的 XSS 漏洞。」</p>
+            <p>这验证了两件事：① Thin Harness 的专用 CLI 工具比通用 MCP 更快更好（模块 04 的 75x 速度差距）；② Skill File 在<strong>有明确流程的任务</strong>（安全审查）上效果最好，在模糊任务（「当 CEO」）上效果一般。</p>
+          </div>
+        </div>
+
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🏆</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">一位 CTO 的评价</div>
+            <p class="discussion-text bionic-target">Called gstack "god mode" and predicted over 90% of new code repositories would eventually use skill-based architectures. The structured review skills found real, subtle security flaws.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#e8590c">📰</span> TechCrunch 报道</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他称 gstack 是「上帝模式」，预测 90% 以上的新代码仓库最终会使用基于 Skill 的架构。结构化审查 Skill 发现了真实的、微妙的安全漏洞。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 路线之争 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">路线之争：Fat Harness vs Thin Harness</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🚀</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@siddsax · X</div>
+            <p class="discussion-text bionic-target">LangChain shipped Deep Agents: the harness IS the product — built-in task planning, sub-agent spawning, middleware, hooks. Garry Tan dropped "Thin Harness, Fat Skills" the same week. Opposite thesis: the harness should be as thin as possible.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#0f1419">𝕏</span> X / Twitter</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「LangChain 同一周发布了 Deep Agents——框架本身就是产品，内置任务规划、子代理、中间件。Garry Tan 同一周提出了完全相反的论点。」</p>
+            <p>这是 AI 工程领域最核心的路线之争：<strong>智能放在框架里（LangChain），还是放在 Skill 里（Garry）？</strong>模块 04 的 Bloom 思考题问过你这个问题——现在你有了社区两方的真实论据来评估。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="module" id="summary" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">10</span>
+        <h2 class="module-title">总结与行动</h2>
+        <p class="module-subtitle">五个定义，三层架构，一个原则</p>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">三个核心收获</h3>
+        <div class="stagger-children">
+          <div class="translation-block" style="margin-bottom: var(--space-4);">
+            <div class="translation-original">
+              <div class="translation-label">收获 #1</div>
+              <p class="bionic-target">AI 生产力的瓶颈不是模型智商，而是架构。同一个模型，不同的 Harness，差距可达 100 倍。</p>
+            </div>
+            <div class="translation-plain">
+              <div class="translation-label">行动</div>
+              <p>检查你当前的 AI 工作流：你有多少个工具定义？上下文窗口被占用了多少？试试删掉 50% 不常用的工具。</p>
+            </div>
+          </div>
+
+          <div class="translation-block" style="margin-bottom: var(--space-4);">
+            <div class="translation-original">
+              <div class="translation-label">收获 #2</div>
+              <p class="bionic-target">Skill File 不是 prompt——它是用 Markdown 写的软件。写一次，永久有效，而且随着模型升级自动变强。</p>
+            </div>
+            <div class="translation-plain">
+              <div class="translation-label">行动</div>
+              <p>把你最常重复的 AI 工作流写成一个 Skill File。描述「过程」而不是「内容」，让它像函数一样接受参数。</p>
+            </div>
+          </div>
+
+          <div class="translation-block">
+            <div class="translation-original">
+              <div class="translation-label">收获 #3</div>
+              <p class="bionic-target">区分 Latent 和 Deterministic 是最被低估的技能。把判断交给 AI，把计算交给代码。</p>
+            </div>
+            <div class="translation-plain">
+              <div class="translation-label">行动</div>
+              <p>审视你的 AI 系统：哪些操作在让 AI 做它不擅长的事？把这些移到确定性代码中。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export actions -->
+      <div class="export-actions animate-in">
+        <button class="export-btn" onclick="exportNotes()">📄 导出为 Markdown</button>
+      </div>
+
+      <div class="footer-inner animate-in">
+        <p>基于 <a href="https://github.com/garrytan/gbrain/blob/master/docs/ethos/THIN_HARNESS_FAT_SKILLS.md" target="_blank">Thin Harness, Fat Skills</a> — Garry Tan, 2026</p>
+        <div class="footer-links">
+          <a href="https://x.com/garrytan/status/2042925773300908103" target="_blank">原始推文</a>
+          <span class="footer-sep">·</span>
+          <a href="https://github.com/garrytan/gstack" target="_blank">GStack GitHub</a>
+          <span class="footer-sep">·</span>
+          <span>由 Reading Assistant 生成</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+</body>
+</html>

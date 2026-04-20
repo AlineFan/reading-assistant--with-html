@@ -1,0 +1,93 @@
+<section class="module" id="module-architecture" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">03 · ARCHITECTURE OVERVIEW</span>
+    <h2>Resolver 全景：分形路由</h2>
+
+    <!-- 先给类比，再给抽象 (learning rule: analogy_before_abstract) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">先想象一家医院</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">你走进一家大医院，不会直接冲进手术室。你先到<strong>挂号台</strong>——它看你的症状，决定你该去哪个科室。到了科室，<strong>分诊台</strong>再看你的具体情况，安排你见哪位医生。见到医生后，医生内部还有<strong>自己的判断流程</strong>——先做什么检查、再看什么指标。</p>
+          <p class="bionic-target">三层路由，每一层做同一件事：<strong>根据你的情况，把你送到对的地方</strong>。</p>
+          <p class="bionic-target">Garry Tan 发现，AI Agent 系统也需要这样的三层路由。他把它叫做 <span class="term" data-definition="Resolver = Re(再次) + Solve(解决) + -r(执行者) = 解决路由问题的东西。在 AI 系统中，它是一张路由表：任务类型 X 来了 → 先加载文档 Y。">Resolver</span>（路由器）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三层架构图 (learning rule: layer_explain_three_parts) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">AI Agent 的三层路由</h3>
+
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🏥 第一层：Skill Resolver（技能路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在 <code>AGENTS.md</code> 文件里，是一张"任务→技能"的对照表。</p>
+            <p class="bionic-target"><strong>职责</strong>：用户说了一句话，它判断该调用哪个技能。"谁是张三？" → brain-ops 技能。"帮我整理这篇 PDF" → pdf-ingest 技能。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>总调度</strong>——相当于医院挂号台，决定你去哪个科室。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">📂 第二层：Filing Resolver（归档路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在 <code>RESOLVER.md</code> 文件里，是一张"内容类型→存放目录"的对照表。</p>
+            <p class="bionic-target"><strong>职责</strong>：信息要写入知识库时，它判断该存到哪个目录。人物 → <code>people/</code>。公司 → <code>companies/</code>。政策分析 → <code>civic/</code>。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>档案管理员</strong>——相当于科室分诊台，决定病历归到哪个科。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔀 第三层：Context Resolver（上下文路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在每个技能文件内部，是技能内部的子路由。</p>
+            <p class="bionic-target"><strong>职责</strong>：一个技能被激活后，它内部再分流。比如"行政助理"技能里：邮件处理走一条路，日程安排走另一条路，签名追踪走第三条路。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>专科医生的诊断流程</strong>——科室内部的细分判断。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关键洞察 -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">为什么叫"分形"？</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"Resolvers compose. They exist at every layer of the system, not just the top... It's resolvers all the way down."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target"><span class="term" data-definition="Fractal = 分形。数学概念，指一个结构在不同尺度上重复自身的模式。这里指 Resolver 在系统的每一层都存在，且做同样的事。">分形（Fractal）</span>就是"放大看，每一层都长得一样"。Resolver 在顶层、中层、底层都存在，每一层做同一件事：<strong>看到输入 → 送到对的地方</strong>。这种统一的架构让系统从 5 个技能扩展到 50 个都不会乱。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 概念预览 (learning rule: concept_preview_before_usage) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">接下来 4 个模块，每个深入讲一个 Resolver 的关键问题</h3>
+      <div class="card-grid stagger-children">
+        <div class="card animate-in">
+          <div class="card-icon">📚</div>
+          <h3>Context Cramming</h3>
+          <p>上下文填鸭。把 20,000 行指令塞给模型，反而让它变蠢——这是 Resolver 要解决的根本问题。</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">📁</div>
+          <h3>Filing Rules</h3>
+          <p>归档规则。如果每个技能自己决定文件存哪里，系统会慢慢变成垃圾抽屉——一条共享规则修了 10 个技能。</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">🔍</div>
+          <h3>Trigger Evals</h3>
+          <p>触发测试。技能存在但 Resolver 不知道 = 医院有医生但电话簿里没登记。怎么发现和修复这种"暗能力"？</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">🌱</div>
+          <h3>Context Rot</h3>
+          <p>上下文腐烂。Day 1 完美的 Resolver，90 天后变成历史文档。怎么让路由表自己维护自己？</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

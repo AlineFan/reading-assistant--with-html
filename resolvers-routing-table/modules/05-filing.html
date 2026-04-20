@@ -1,0 +1,111 @@
+<section class="module" id="module-filing" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">05 · CONCEPT</span>
+    <h2>Filing Rules：归档规则</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有归档规则会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">Garry Tan 让 AI 整理一篇政策分析文章——Will Manidis 写的《No New Deal for OpenAI》，剖析 OpenAI 的产业政策。</p>
+          <p class="bionic-target">AI 把它存到了 <code>sources/</code>（原始数据目录，放 CSV、API 导出这类东西）。</p>
+          <p class="bionic-target">错了。政策分析应该存在 <code>civic/</code>（政策与政治分析目录）。</p>
+          <p class="bionic-target">为什么搞错了？因为那个技能里<strong>写死了</strong>默认路径 <code>brain/sources/</code>。它根本没去查 Resolver。<strong>"It fell back to sources/ the way a lazy intern throws everything in the 'misc' folder."</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A slow, silent drift where information goes to the wrong place, connections don't form, and the knowledge base gradually becomes a junk drawer with 14,700 files in it."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象一家公司没有统一的文件管理规范。销售部把合同存在"客户"文件夹，法务存在"合同"文件夹，财务存在"应收"文件夹。同一份合同三个地方都有一份，但需要的时候<strong>谁都找不到最新版</strong>。更可怕的是：这不是一次性的错误，而是<strong>每天都在悄悄发生</strong>的慢性退化。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Hardcoded = Hard(硬/固定的) + Coded(编码的) = 硬编码。把一个值直接写死在代码或指令里，不能灵活变化。">Hardcoded（硬编码）</span>：把路径写死在技能文件里，比如"所有输入都存到 sources/"。问题是：不同类型的内容需要存到不同的地方，写死一个路径就丧失了灵活性。</p>
+          <p class="bionic-target"><span class="term" data-definition="Filing = File(文件/归档) + -ing = 归档。把信息按类别存放到正确位置的过程。">Filing（归档）</span>：把信息存放到正确位置的过程。听起来很无聊，但在 AI 知识库里，存错位置 = 以后搜不到 = 知识丢失。</p>
+          <p class="bionic-target"><span class="term" data-definition="Whack-a-mole = 打地鼠。一种游戏，地鼠从不同洞里冒出来，你打了一个另一个又冒出来。比喻逐个修 bug 永远修不完。">Whack-a-mole（打地鼠）</span>：逐个修复问题——修了 A 技能的归档，B 技能又出问题。Garry Tan 说这不是正确做法。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：一条规则修了 10 个技能</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔍 审计：13 个技能，只有 3 个查了 Resolver</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">Garry Tan 审计了所有写入知识库的技能——文章、PDF、会议记录、视频、投资更新、语音笔记、推文。13 个技能里，<strong>只有 3 个</strong>会先查 Resolver 再决定存到哪里。</p>
+            <p class="bionic-target">其余 10 个？全是硬编码路径。每个都是一颗等爆的定时炸弹。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">❌ 错误做法：逐个修（打地鼠）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">单独修每个技能的归档逻辑？修了 A，B 又会漂移。这是<span class="term" data-definition="Whack-a-mole = 打地鼠策略。只治标不治本，修一个问题另一个又冒出来。">打地鼠（Whack-a-mole）</span>。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ 正确做法：一份共享规则 + 一条强制令</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">创建 <code>_brain-filing-rules.md</code>，记录所有常见归档错误。然后给每个技能加两行强制令：</p>
+            <p class="bionic-target" style="font-family:var(--font-mono);font-size:0.9em;background:var(--color-bg-warm);padding:12px;border-radius:8px;">
+              "Before creating any new brain page, read RESOLVER.md and skills/_brain-filing-rules.md.<br>
+              File by primary subject, not by source format or skill name."
+            </p>
+            <p class="bionic-target"><strong>一条规则，10 个技能全修好。零误归档。</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 04（<em>Context Cramming</em>）：Resolver 把 20,000 行变成了 200 行。现在归档规则又在 Resolver 之上加了一层约束。这两层解决的是同一个问题还是不同问题？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>"File by primary subject, not by source format or skill name." 这条规则在什么情况下会失效？比如一篇文章既是政策分析又是人物特稿，该怎么办？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-filing">
+      <p class="quiz-question">Will Manidis 的政策分析文章被存到了 <code>sources/</code> 而不是 <code>civic/</code>。根据 Garry Tan 的分析，最根本的原因是什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          AI 模型判断错误，认为政策分析属于原始数据
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          技能里硬编码了默认路径，根本没有查询 Resolver
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          RESOLVER.md 里没有 civic/ 目录的规则
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          sources/ 和 civic/ 的分类标准不够清晰
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>

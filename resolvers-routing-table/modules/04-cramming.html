@@ -1,0 +1,111 @@
+<section class="module" id="module-cramming" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">04 · CONCEPT</span>
+    <h2>Context Cramming：上下文填鸭</h2>
+
+    <!-- 1. Failure case opening (learning rule: failure_case_opening) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有 Resolver 会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">"My CLAUDE.md was 20,000 lines. I'm not proud of this. Every quirk, every pattern, every lesson... I kept adding. The file kept growing. It felt productive."</p>
+          <p class="bionic-target">Garry Tan 把自己遇到过的每一条经验、每一个 edge case、每一条代码规范，全部塞进了一个 20,000 行的指令文件里。</p>
+          <p class="bionic-target">结果呢？<strong>"The model's attention degraded. Responses got slower and less precise. Claude Code literally told me to cut it back."</strong></p>
+          <p class="bionic-target">AI 模型自己跳出来说："你能不能少说点？"——你就知道事情有多离谱了。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"You can't make someone smarter by shouting louder. You make them smarter by giving them the right book at the right moment."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象明天要考试。<strong>填鸭</strong>的做法是把整本 500 页的教材塞给你说"全背了"。<strong>Resolver</strong> 的做法是给你一张考点索引卡——"第三章重点看公式 A，第七章重点看定理 B"。信息量一样，但索引卡让你知道<strong>现在该看哪一页</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Context = Con(一起) + Text(文本) = 上下文。AI 模型在回答问题时能"看到"的所有信息。">Context（上下文）</span>：AI 模型在回答你问题时能"看到"的所有信息。就像你考试时桌上摊开的所有资料——摊太多反而找不到有用的。</p>
+          <p class="bionic-target"><span class="term" data-definition="Context Window = 上下文窗口。模型一次能处理的信息总量上限，就像一张桌子的面积——放不下了就要拿走一些。">Context Window（上下文窗口）</span>：模型一次能处理的信息总量，有容量上限。就像桌子面积——桌上资料堆满了，新资料就放不下了。</p>
+          <p class="bionic-target"><span class="term" data-definition="Cramming = Cram(塞满/填鸭) + -ing = 填鸭式学习。这里指把大量信息一股脑塞进上下文窗口。">Cramming（填鸭）</span>：把大量信息不加筛选地塞进 AI 的上下文窗口。短期看好像"全都有了"，实际效果是模型注意力分散，抓不住重点。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：20,000 行 → 200 行</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">❌ 之前：20,000 行 CLAUDE.md</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">所有知识塞在一个文件里。模型每次对话都要"读"完 20,000 行才能开始工作。结果：变慢、变笨、变不准。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">💡 顿悟：不需要全读</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">模型不需要一次知道所有事。它只需要在<strong>处理某个任务时</strong>，知道<strong>那个任务</strong>相关的信息。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ 之后：200 行 Resolver</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">一个简短的决策树取代了 20,000 行：</p>
+            <p class="bionic-target" style="font-family:var(--font-mono);font-size:0.9em;background:var(--color-bg);padding:12px;border-radius:8px;">
+              是人物？ → 读 /people/ 目录<br>
+              是公司？ → 读 /companies/ 目录<br>
+              是政策分析？ → 读 /civic/ 目录
+            </p>
+            <p class="bionic-target">20,000 行的知识还在，只是按需加载——模型的注意力不再被淹没。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions (max 2) -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>想想你自己用 AI 工具的场景。你有没有过"把一大段指令贴给 AI"的经历？如果用 Resolver 的思路，你会怎么把这些指令拆分成"按需加载"的小文档？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>Garry Tan 说 20,000 行指令让模型变笨。但如果未来模型的 Context Window 变成无限大呢？Resolver 还有存在的必要吗？为什么？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-cramming">
+      <p class="quiz-question">Garry Tan 的 CLAUDE.md 从 20,000 行减到 200 行后，系统为什么变好了？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为删掉了 99% 的知识，模型要处理的信息少了
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为 200 行里只保留了最重要的指令
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为知识没有删，只是从"全部塞给模型"变成了"按需加载"
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为模型升级了，处理速度更快了
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>

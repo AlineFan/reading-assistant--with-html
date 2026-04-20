@@ -1,0 +1,87 @@
+<section class="module" id="module-connections" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">08 · CONNECTIONS</span>
+    <h2>四个概念的关系图谱</h2>
+
+    <div class="screen animate-in">
+      <h3 class="screen-heading">递进关系：每一步解决前一步暴露的问题</h3>
+
+      <div class="mindmap">
+        <div class="mindmap-center">
+          <span class="mindmap-core">🧭 Resolver：路由表</span>
+        </div>
+        <div class="mindmap-branches stagger-children">
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">📚</div>
+            <div class="mindmap-branch-title">Context Cramming → Resolver</div>
+            <div class="mindmap-branch-desc">问题：20,000 行指令淹没模型。解法：用 200 行路由表按需加载。<strong>从"全给"到"给对的"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">📁</div>
+            <div class="mindmap-branch-title">Resolver → Filing Rules</div>
+            <div class="mindmap-branch-desc">问题：有了 Resolver 但技能不查它，各自硬编码路径。解法：共享归档规则 + 强制查询令。<strong>从"有路由"到"全都用路由"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">🔍</div>
+            <div class="mindmap-branch-title">Filing Rules → Trigger Evals</div>
+            <div class="mindmap-branch-desc">问题：技能都用路由了，但有的技能从未被注册。解法：触发测试 + check-resolvable 元技能。<strong>从"都用路由"到"路由完整"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">🌱</div>
+            <div class="mindmap-branch-title">Trigger Evals → Context Rot</div>
+            <div class="mindmap-branch-desc">问题：路由完整了，但随时间腐烂。解法：定期审计 + 自愈 Resolver 愿景。<strong>从"一次性完整"到"持续完整"。</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The progression insight -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">一条故事线：从"聪明但混乱"到"自动进化"</h3>
+      <div class="flow-container" id="flow-progression">
+        <div class="flow-header">
+          <h3 class="flow-title">Resolver 成熟度阶梯</h3>
+          <button class="flow-play-btn" onclick="startFlow('flow-progression')">▶ Play</button>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-node" data-step="1">
+            <div class="flow-node-icon">😵</div>
+            <div class="flow-node-label">Lv0: 填鸭<br><small>20K 行全塞</small></div>
+          </div>
+          <div class="flow-arrow" data-step="2">→</div>
+          <div class="flow-node" data-step="3">
+            <div class="flow-node-icon">🗺️</div>
+            <div class="flow-node-label">Lv1: 路由表<br><small>200 行按需加载</small></div>
+          </div>
+          <div class="flow-arrow" data-step="4">→</div>
+          <div class="flow-node" data-step="5">
+            <div class="flow-node-icon">📋</div>
+            <div class="flow-node-label">Lv2: 强制执行<br><small>共享规则+强制令</small></div>
+          </div>
+          <div class="flow-arrow" data-step="6">→</div>
+          <div class="flow-node" data-step="7">
+            <div class="flow-node-icon">🔍</div>
+            <div class="flow-node-label">Lv3: 测试审计<br><small>触发测试+可达性</small></div>
+          </div>
+          <div class="flow-arrow" data-step="8">→</div>
+          <div class="flow-node" data-step="9">
+            <div class="flow-node-icon">🌱</div>
+            <div class="flow-node-label">Lv4: 自愈<br><small>从流量中学习</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-reference to architecture -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">回顾架构全景（模块 03）</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">这 4 个概念解决的都是同一个核心问题：<strong>怎么让"在对的时刻给对的信息"这件事可靠地发生</strong>。</p>
+          <p class="bionic-target">而且，这 4 个问题在 Resolver 的<strong>每一层</strong>都会出现——Skill Resolver 会腐烂，Filing Resolver 会腐烂，技能内部的 Context Resolver 也会腐烂。分形结构意味着同样的解决方案可以应用在每一层。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

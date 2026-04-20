@@ -1,0 +1,212 @@
+  </main>
+
+  <!-- Original text bilingual view -->
+  <div id="original-text" class="tab-content" style="display:none">
+
+    <article class="original-article">
+
+      <div class="original-section">
+        <h1 class="original-title">Resolvers: The Routing Table for Intelligence</h1>
+        <div class="original-meta">Garry Tan · 2026-04-16 · X Article</div>
+      </div>
+
+      <div class="original-section">
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>In "<a href="https://x.com/garrytan/status/2042925773300908103">Thin Harness, Fat Skills</a>", I introduced five definitions for building agent systems that actually work. Skills got all the attention. People bookmarked the skill-as-method-call pattern, the diarization concept, the thin harness architecture. Good. Those matter.</p>
+            <p>But the one that got almost no attention is the one that matters most. Resolvers. And the reason they got ignored is the same reason they're so important: they're invisible when they work, and catastrophic when they don't.</p>
+            <p>A resolver is a routing table for context. When task type X appears, load document Y first. That's it. One sentence. But that one sentence is the difference between an agent that compounds intelligence and an agent that slowly forgets what it knows.</p>
+            <p>This is the story of how I learned that the hard way.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>在《<a href="https://x.com/garrytan/status/2042925773300908103">Thin Harness, Fat Skills</a>》中，我提出了构建有效 Agent 系统的五个定义。Skill 获得了最多关注——大家收藏了"技能即方法调用"模式、Diarization 概念、瘦框架架构。很好，这些很重要。</p>
+            <p>但最被忽视的那个，反而是最重要的。Resolver。它被忽视的原因，恰恰是它如此重要的原因：<strong>正常运作时看不见，出问题时是灾难</strong>。</p>
+            <p>Resolver 是上下文的路由表。当任务类型 X 出现时，先加载文档 Y。就这样。一句话。但这一句话，决定了你的 Agent 是越用越聪明，还是慢慢忘掉自己会什么。</p>
+            <p>这是我用惨痛经历学到这一点的故事。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The 20,000-line confession<span class="original-heading-zh">20,000 行的坦白</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>My CLAUDE.md was 20,000 lines.</p>
+            <p>I'm not proud of this. Every quirk, every pattern, every lesson I'd ever encountered with Claude Code, every convention for my codebase, every edge case I'd been burned by. I kept adding. The file kept growing. It felt productive. It felt like I was making the model smarter.</p>
+            <p>I wasn't. I was drowning it.</p>
+            <p>The model's attention degraded. Responses got slower and less precise. Claude Code literally told me to cut it back. That's when you know you've gone too far — the AI is telling you to stop talking.</p>
+            <p>The instinct is natural. You want the model to know everything. So you cram everything into the system prompt, the instructions file, the context window. You're trying to make the model omniscient by proximity. It doesn't work. You can't make someone smarter by shouting louder. You make them smarter by giving them the right book at the right moment.</p>
+            <p>The fix was about 200 lines. A numbered decision tree. Pointers to documents. When the model needs to file something, it walks the tree:</p>
+            <ul>
+              <li>Is it a person? → /people/ directory</li>
+              <li>A company? → /companies/ directory</li>
+              <li>A policy analysis? → /civic/ directory</li>
+            </ul>
+            <p>Twenty thousand lines of knowledge, accessible on demand, without polluting the context window.</p>
+            <p>That 200-line file is the resolver. It replaced 20,000 lines of instructions. And the system immediately got better — faster responses, more accurate filing, fewer hallucinations. Not because the model got smarter. Because I stopped blinding it with noise.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我的 CLAUDE.md 有 20,000 行。</p>
+            <p>我并不为此自豪。我在 Claude Code 中遇到的每一个怪癖、每一种模式、每一个教训、代码库的每一条规范、每一个踩过的坑——全塞进去了。文件不断膨胀。感觉很有成效，感觉在让模型变聪明。</p>
+            <p>并没有。我在淹没它。</p>
+            <p>模型的注意力退化了。响应变慢、变不准。Claude Code 直接告诉我要缩减。当 AI 都在叫你闭嘴时，你就知道事情做过头了。</p>
+            <p>这种本能很自然。你希望模型什么都知道。于是你把一切塞进系统提示词、指令文件、上下文窗口里。你想通过"物理接近"让模型全知全能。行不通。<strong>你不能通过更大声地喊来让一个人变聪明。你得在对的时刻递给他对的那本书。</strong></p>
+            <p>修复方案是大约 200 行。一棵编号决策树，指向各种文档。模型需要归档时，走这棵树：</p>
+            <ul>
+              <li>是人物？ → /people/ 目录</li>
+              <li>是公司？ → /companies/ 目录</li>
+              <li>是政策分析？ → /civic/ 目录</li>
+            </ul>
+            <p>20,000 行的知识，按需访问，不再污染上下文窗口。</p>
+            <p>那个 200 行的文件就是 Resolver。它取代了 20,000 行的指令。系统立刻变好了——响应更快、归档更准、幻觉更少。不是因为模型变聪明了，而是因为我不再用噪音蒙蔽它了。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The misfiling that revealed everything<span class="original-heading-zh">一次误归档揭露了一切</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>I asked my agent to ingest Will Manidis's essay "No New Deal for OpenAI" — a devastating policy analysis of OpenAI's industrial policy brief. It's the kind of piece that breaks down a company's regulatory strategy, maps the political implications, names the institutional actors. Sharp civic analysis.</p>
+            <p>The agent filed it in <code>sources/</code>.</p>
+            <p>Wrong. <code>sources/</code> is for raw data dumps and bulk imports. CSV files. API exports. Scraped datasets. This was political analysis — it belongs in <code>civic/</code>, where policy pieces, political actors, and institutional dynamics live.</p>
+            <p>Why did it happen? The idea-ingest skill had hardcoded <code>brain/sources/</code> as the default directory. It didn't consult the resolver. It had its own half-assed filing logic baked into the skill itself. When no explicit path was given, it fell back to <code>sources/</code> the way a lazy intern throws everything in the "misc" folder.</p>
+            <p>One misfiled article. I could have fixed it and moved on. Instead I pulled the thread.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我让 Agent 收录 Will Manidis 的文章《No New Deal for OpenAI》——一篇对 OpenAI 产业政策简报的犀利政策分析。这种文章拆解公司的监管策略，描绘政治影响，点名制度参与者。典型的公民分析。</p>
+            <p>Agent 把它存到了 <code>sources/</code>。</p>
+            <p>错了。<code>sources/</code> 是放原始数据转储和批量导入的——CSV 文件、API 导出、爬取的数据集。这是政策分析，应该放在 <code>civic/</code>，那里放的是政策分析、政治人物和制度动态。</p>
+            <p>为什么会搞错？因为 idea-ingest 技能里<strong>硬编码</strong>了 <code>brain/sources/</code> 作为默认目录。它根本没查 Resolver。它自己内置了一套半吊子归档逻辑。没给明确路径时，它就像一个懒惰的实习生把所有东西扔进"杂项"文件夹一样，默认存到 <code>sources/</code>。</p>
+            <p>一篇文章存错了地方。我本可以手动改一下就算了。但我选择了顺藤摸瓜。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The audit<span class="original-heading-zh">审计</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>When I caught the Manidis misfiling, I audited every skill that writes to the brain. I have 13 of them. Skills for ingesting articles, PDFs, meeting transcripts, videos, investor updates, voice notes, tweets. Each one writes pages to the brain repo.</p>
+            <p>Only 3 out of 13 referenced the resolver.</p>
+            <p>The other 10 had hardcoded paths. Idea-ingest defaulted to <code>sources/</code>. PDF-ingest defaulted to <code>originals/</code>. Meeting-ingest wrote to <code>meetings/</code>. Each skill had internalized its own filing assumptions. Each one was a potential misfiling waiting to happen.</p>
+            <p>This is the pattern that kills agent systems. Not a dramatic failure. Not a hallucination that produces nonsense. A slow, silent drift where information goes to the wrong place, connections don't form, and the knowledge base gradually becomes a junk drawer with 14,700 files in it instead of a structured intelligence layer.</p>
+            <p>The fix wasn't fixing 10 skills individually. That's whack-a-mole. You fix one, another drifts. The fix was a shared filing rules document — <code>_brain-filing-rules.md</code> — and a mandate that every brain-writing skill reads <code>RESOLVER.md</code> before creating any page. One rule. Ten skills fixed.</p>
+            <p>The filing rules doc also catalogs common misfiling patterns. Sources vs. originals. People vs. companies (when someone IS a company). Civic vs. sources (the Manidis case). Every mistake, documented, so the same mistake can't happen a different way.</p>
+            <p>Zero misfilings since. Every new skill that writes to the brain now has a two-line mandate at the top: <em>Before creating any new brain page, read <code>brain/RESOLVER.md</code> and <code>skills/_brain-filing-rules.md</code>. File by primary subject, not by source format or skill name.</em></p>
+          </div>
+          <div class="bilingual-zh">
+            <p>发现 Manidis 文章的误归档后，我审计了所有向知识库写入的技能。一共 13 个：收录文章、PDF、会议记录、视频、投资更新、语音笔记、推文。每个都往知识库写东西。</p>
+            <p><strong>13 个里只有 3 个会查 Resolver。</strong></p>
+            <p>其余 10 个全是硬编码路径。idea-ingest 默认存 <code>sources/</code>。pdf-ingest 默认存 <code>originals/</code>。meeting-ingest 写到 <code>meetings/</code>。每个技能都内化了自己的归档假设。每个都是一颗等爆的定时炸弹。</p>
+            <p>这就是杀死 Agent 系统的模式。不是戏剧性的崩溃，不是产出胡言乱语的幻觉。而是<strong>缓慢、无声的漂移</strong>——信息去了错误的地方，关联无法形成，知识库从结构化的情报层逐渐变成了一个塞了 14,700 个文件的垃圾抽屉。</p>
+            <p>修复方法不是逐个修 10 个技能。那是打地鼠——修了 A，B 又漂移。正确做法是创建一份共享归档规则文档 <code>_brain-filing-rules.md</code>，并强制要求每个写入知识库的技能在创建任何页面前先读 <code>RESOLVER.md</code>。一条规则，10 个技能全修好。</p>
+            <p>归档规则文档还编目了常见误归档模式：sources 和 originals 的区别、people 和 companies 的区别（当某人本身就是一家公司时）、civic 和 sources 的区别（Manidis 案例）。每个错误都记录在案，让同样的错误不会以不同方式再发生。</p>
+            <p>此后零误归档。每个写入知识库的新技能，顶部都有两行强制令：<em>在创建任何新的知识库页面前，先读 <code>brain/RESOLVER.md</code> 和 <code>skills/_brain-filing-rules.md</code>。按主要主题归档，不要按来源格式或技能名称归档。</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The invisible skill problem<span class="original-heading-zh">隐形技能问题</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A resolver routes tasks to skills. But what happens when a skill exists and the resolver doesn't know about it?</p>
+            <p>We built a signature-tracking system inside the executive assistant skill. It worked perfectly. Tracked DocuSign deadlines, surfaced unsigned documents, drafted reminders. Beautiful piece of engineering. Completely invisible.</p>
+            <p>When someone asked "check my signatures" or "what do I need to sign," the system shrugged. The resolver didn't have a trigger for signatures. The skill existed. The capability existed. The system couldn't reach it. It's like having a surgeon on staff but not listing them in the hospital directory.</p>
+            <p>This is worse than not having the skill at all. A missing skill is honest — the system says "I can't do that" and you know to build it. A skill that exists but isn't reachable creates the illusion of capability. You think the system handles signatures. It doesn't. And you don't find out until the moment it matters.</p>
+            <p>After a month of building, we had 40+ skills. Nobody was maintaining the resolver table. Skills were being born but not registered. The system had capabilities it didn't know it had.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 把任务路由到技能。但如果一个技能存在，而 Resolver 不知道呢？</p>
+            <p>我们在行政助理技能里建了一个签名追踪系统。运行完美——追踪 DocuSign 截止日期，展示未签文件，起草提醒。漂亮的工程成果。<strong>完全隐形。</strong></p>
+            <p>当有人问"查一下我的签名"或"我需要签什么"时，系统一脸茫然。Resolver 里没有"签名"的触发条件。技能存在。能力存在。系统触达不了。<strong>就像医院有一位外科医生，但医院名录里没有登记。</strong></p>
+            <p>这比没有这个技能更糟。缺失的技能是诚实的——系统说"我做不到"，你知道该去建。但一个存在却不可达的技能创造了<strong>能力的幻觉</strong>。你以为系统能处理签名。它不能。你不会发现，直到关键时刻。</p>
+            <p>建了一个月后，我们有了 40 多个技能。没有人在维护 Resolver 表。技能不断诞生但没有注册。系统拥有它自己都不知道的能力。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Trigger evals & the meta-skill<span class="original-heading-zh">触发测试与元技能</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>So I built resolver trigger evals. A test suite of 50 sample inputs with expected outputs. Two failure modes: false negative (skill should fire but doesn't) and false positive (wrong skill fires). Both fixable by editing markdown. No code changes.</p>
+            <p>Then I invented <code>check-resolvable</code>. A meta-skill that walks the entire chain — AGENTS.md → skill file → code — and finds dead links.</p>
+            <p>First run found 6 unreachable skills out of 40+. Fifteen percent of the system's capabilities were dark. Fixed in an hour. Just added triggers to AGENTS.md.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>所以我建了触发测试。50 条"输入 → 期望输出"的测试套件。两种失败模式：假阴性（该触发没触发）和假阳性（触发了错误的技能）。两种都可以通过编辑 Markdown 修复，不需要改代码。</p>
+            <p>然后我发明了 <code>check-resolvable</code>。一个元技能，遍历整条链路——AGENTS.md → 技能文件 → 代码——找出死链接。</p>
+            <p>第一次运行在 40 多个技能中找到了 6 个不可达的。15% 的系统能力是"暗"的。一个小时修好，只是在 AGENTS.md 里加了触发条件。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Context rot<span class="original-heading-zh">上下文腐烂</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Here's the thing nobody tells you about resolvers: they decay.</p>
+            <p>Day 1, the routing table is perfect. Day 30, three new skills exist that nobody added. Day 60, trigger descriptions don't match how users phrase things. Day 90, the resolver is a historical document.</p>
+            <p>I noticed skills being invoked by direct instruction instead of through the resolver. The system worked because I knew which skill to call. That's not a system. That's a person with a filing cabinet.</p>
+            <p>The endgame: a resolver that learns from its own traffic. A reinforcement learning loop observing every task dispatch, periodically rewriting the resolver based on evidence. Not a human maintaining a table. The table maintaining itself.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>关于 Resolver，没人告诉你的一件事是：<strong>它们会腐烂。</strong></p>
+            <p>第 1 天，路由表完美。第 30 天，三个新技能没人加进去。第 60 天，触发描述和用户措辞不匹配。第 90 天，Resolver 变成历史文档。</p>
+            <p>我发现技能被直接指令调用而不是通过 Resolver。系统能运作是因为我记得该调哪个技能。<strong>那不是系统，是一个人加一个文件柜。</strong></p>
+            <p>终局：一张从自己的流量中学习的 Resolver。一个强化学习循环观察每次任务分发，定期基于证据重写 Resolver。不是人维护表格，是表格维护自己。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Resolvers are fractal<span class="original-heading-zh">Resolver 是分形的</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Resolvers compose. They exist at every layer of the system, not just the top.</p>
+            <p>The skill resolver lives in AGENTS.md. The filing resolver lives in RESOLVER.md. The context resolver lives inside each skill. Claude Code already has this pattern — every skill's description field IS the resolver. It's resolvers all the way down.</p>
+            <p>The same architecture, at every layer. That's what makes it scale from 5 skills to 50.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 是可组合的。它存在于系统的每一层，不仅仅是顶层。</p>
+            <p>技能 Resolver 住在 AGENTS.md 里。归档 Resolver 住在 RESOLVER.md 里。上下文 Resolver 住在每个技能内部。Claude Code 已经有了这个模式——每个技能的描述字段本身就是 Resolver。一路分形到底。</p>
+            <p>同样的架构，在每一层。这就是让系统从 5 个技能扩展到 50 个的关键。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The shape of the thing<span class="original-heading-zh">事物的形状</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A resolver is 200 lines of markdown that replaced 20,000 lines of crammed context. When it's missing, everything slowly degrades. When it's present but untested, capabilities go dark. When it's tested but static, it rots within 90 days. When it's tested and self-healing, the system compounds.</p>
+            <p>Almost nobody is building them explicitly. Everyone is cramming 20,000 lines into the system prompt and wondering why the model seems dumber than it should be. The model isn't dumb. It's drowning. Give it a routing table and watch what happens.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 是 200 行 Markdown，取代了 20,000 行填鸭式上下文。缺失时一切缓慢退化。存在但未测试时能力变暗。测试但静态时 90 天腐烂。测试且自愈时系统复利增长。</p>
+            <p>几乎没有人在主动建设 Resolver。每个人都在把 20,000 行塞进系统提示词。模型不蠢。<strong>它在溺水。给它一张路由表，看看会发生什么。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The thing I didn't realize I was building<span class="original-heading-zh">我没意识到自己在建的东西</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>What I actually built is an institutional memory that improves with use. Not a database. Not a search index. A living document that routes intelligence to the right place at the right time, and learns from every interaction where the routing was wrong.</p>
+            <p>That's not a system feature. That's an organizational capability. And it transfers to every domain where you need to route the right information to the right decision at the right moment.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我实际建的是一种<strong>随使用而改进的制度记忆</strong>。不是数据库，不是搜索索引。一份活的文档，在对的时间把智能路由到对的地方，并从每次路由错误中学习。</p>
+            <p>这不是系统功能。这是一种<strong>组织能力</strong>。它适用于每一个需要在对的时刻将对的信息路由到对的决策的领域。</p>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

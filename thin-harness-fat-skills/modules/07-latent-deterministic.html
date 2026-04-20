@@ -1,0 +1,105 @@
+  <section class="module" id="latent-deterministic" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">06</span>
+        <h2 class="module-title">Latent vs Deterministic</h2>
+        <p class="module-subtitle">判断力 vs 确定性：谁该做什么？</p>
+      </div>
+
+      <!-- 没有它会怎样 — 800-person seating -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有这个区分会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 举了一个例子：<strong>让 AI 给 8 个人排座位，没问题。让它给 800 人排座位，它会幻觉出一个「看起来合理但完全错误」的座位表。</strong></p>
+            <p>这就是把确定性问题强塞进了潜在空间。800 人排座位需要的是约束求解算法，不是「判断力」。最糟糕的系统就是分不清哪些工作交给 AI，哪些交给代码。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Latent space is where intelligence lives. The model reads, interprets, decides. Deterministic is where trust lives. Same input, same output. Every time."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p>想象一家餐厅。<strong>主厨</strong>负责<span class="term" data-definition="Latent Space（潜在空间）：AI 模型进行推理、判断、模式识别的领域。输出取决于模型的「理解」，不完全可预测。">判断</span>——今天的鱼新不新鲜？配什么酱汁最好？<strong>收银台</strong>负责<span class="term" data-definition="Deterministic（确定性）：相同输入永远产生相同输出的操作。如数学计算、数据库查询。">确定性</span>——98 元就是 98 元，不能靠「感觉」收费。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article example: Kim reclassification -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：Kim 的重新分类</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>YC 系统在匹配 6,000 个创始人分组时，发现了一个只有 AI 能抓到的问题：</p>
+            <p><strong>Kim 申请时写的是「开发工具」，但 1:1 聊天记录显示他在做 SOC2 合规自动化。</strong>系统建议把他移到 FinTech/RegTech 组。</p>
+            <p>Garry 的评价：「没有任何嵌入能捕捉到 Kim 的重新分类。没有算法能做到。模型必须阅读完整档案。」</p>
+            <p>这就是 Latent 发挥作用的场景——需要<strong>理解上下文、发现矛盾、做出判断</strong>。而统计 commit 数量、计算分组人数，这些交给 Deterministic 代码。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision Framework -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">判断标准</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">?</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>需要理解、判断、综合信息？</h4>
+              <p>→ 交给 AI（Latent）：分析创始人言行是否一致、判断代码质量</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">?</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>相同输入总产生相同输出？</h4>
+              <p>→ 写成代码（Deterministic）：统计 commit 数量、SQL 查询、排座位算法</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>你日常用 AI 做的 5 件事中，哪些属于 Latent（需要判断），哪些应该是 Deterministic（需要精确）？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>有人说「随着模型越来越强，Latent/Deterministic 的边界会消失」。你同意吗？800 人排座位在未来的模型上能行吗？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-latent">
+        <div class="quiz-question-block" data-correct="B"
+             data-explanation-right="没错！读 GitHub commit 并判断一个人「说的」和「做的」是否一致，这需要理解力和判断力——属于 Latent 空间。关键词搜索只能匹配文字，无法理解意图。"
+             data-explanation-wrong="关键区别：需要 AI「理解、判断、综合」的是 Latent 操作；「同样输入永远产生同样输出」的是 Deterministic 操作。Kim 的案例需要理解聊天内容的含义，不是简单匹配关键词。">
+          <p class="quiz-question">YC 系统需要判断一个创始人「说自己在做开发工具」但「实际上在做 SOC2 合规自动化」。这属于？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. Deterministic — 统计代码行数就行</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. Latent — 需要 AI 理解聊天记录的含义并做出判断</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 两者都不是 — 这应该由人类来做</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. Deterministic — 用关键词匹配就够了</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-latent')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-latent')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>

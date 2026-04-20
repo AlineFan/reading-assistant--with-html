@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolvers：给 AI 智能装一张路由表</title>
+
+  <!-- Google Fonts: Noto Serif SC · Noto Sans SC · Bricolage Grotesque · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab" data-tab="original" onclick="switchTab('original')">📄 原文阅读</button>
+        <button class="nav-tab active" data-tab="guide" onclick="switchTab('guide')">📖 学习指南</button>
+      </div>
+      <div class="nav-controls">
+        <!-- Guide controls -->
+        <div id="guide-toolbar" style="display:flex;align-items:center;gap:6px;">
+          <button class="nav-notes-btn" id="nav-notes-btn" onclick="toggleNotesPanel()" aria-label="笔记">✏️ 笔记</button>
+          <button class="bionic-toggle" id="bionic-toggle" onclick="toggleBionic()" aria-label="Toggle Bionic Reading">⚡ Bionic</button>
+          <button class="export-md-btn" onclick="copyGuideMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+        <!-- Original text controls -->
+        <div id="original-toolbar-nav" style="display:none;align-items:center;gap:6px;">
+          <button class="lang-toggle active" data-lang="bilingual" onclick="switchLang('bilingual')">中英对照</button>
+          <button class="lang-toggle" data-lang="en" onclick="switchLang('en')">English</button>
+          <button class="lang-toggle" data-lang="zh" onclick="switchLang('zh')">中文</button>
+          <button class="export-md-btn" onclick="copyOriginalMd()" title="复制 Markdown">📋 复制</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Vertical progress dots (guide view only) -->
+  <div class="side-dots" id="side-dots" role="tablist">
+    <button class="nav-dot active" role="tab" aria-selected="true"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+    <button class="nav-dot" role="tab"></button>
+  </div>
+
+  <!-- Highlight popup -->
+  <div id="hl-popup">
+    <div class="hl-dot" style="background:#fef08a" onclick="doHL('y')" title="黄色"></div>
+    <div class="hl-dot" style="background:#bbf7d0" onclick="doHL('g')" title="绿色"></div>
+    <div class="hl-dot" style="background:#bfdbfe" onclick="doHL('b')" title="蓝色"></div>
+    <div class="hl-dot" style="background:#fecdd3" onclick="doHL('p')" title="粉色"></div>
+  </div>
+
+  <!-- Notes panel -->
+  <div id="notes-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h3 style="margin:0">📌 我的笔记</h3>
+      <button onclick="toggleNotesPanel()" title="关闭"
+        style="width:28px;height:28px;border-radius:50%;border:none;background:#f3f4f6;
+               cursor:pointer;font-size:14px;color:#555;display:flex;align-items:center;
+               justify-content:center;flex-shrink:0;line-height:1">✕</button>
+    </div>
+    <div id="notes-list"></div>
+    <div class="export-row">
+      <button class="export-btn" onclick="exportHLNotes()">📄 导出为 Markdown</button>
+      <button class="export-btn" onclick="copyHLMd()">📋 复制为 Markdown</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+<section class="module hero" id="module-hero" style="background: var(--color-bg);">
+  <div class="hero-badge">READING GUIDE</div>
+  <h1>Resolvers: The <span class="hero-highlight">Routing Table</span> for Intelligence</h1>
+  <p class="hero-desc">为什么你的 AI 助手明明很聪明，却总是"忘记"自己会做什么？答案藏在一个被忽视的架构概念里。</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item">✍️ Garry Tan (YC CEO)</span>
+    <span class="hero-meta-item">📅 2026-04-16</span>
+    <span class="hero-meta-item">⏱ 15 min read</span>
+    <span class="hero-meta-item">🔗 <a href="https://x.com/garrytan/status/2044479509874020852" target="_blank">X Article</a></span>
+  </div>
+  <div class="hero-tags">
+    <span class="hero-tag">AI Agent Architecture</span>
+    <span class="hero-tag">Resolver Pattern</span>
+    <span class="hero-tag">Context Management</span>
+    <span class="hero-tag">GBrain / GStack</span>
+  </div>
+  <div class="hero-scroll-hint">↓ 向下滚动开始学习</div>
+</section>
+<section class="module" id="module-question" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">02 · THE BIG QUESTION</span>
+    <h2>为什么 AI 明明很聪明，却总犯蠢？</h2>
+
+    <div class="chat-window animate-in" id="chat-question">
+      <div class="chat-messages">
+        <div class="chat-message chat-message-right" data-sender="user" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+          <div class="chat-bubble">我的 AI 助手明明能写代码、做分析、查资料，但总是搞错简单的事——比如把文件存错地方，或者忘了自己有某个功能。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">你是不是把所有指令都塞进了一个巨大的文档里？</div>
+        </div>
+        <div class="chat-message chat-message-right" data-sender="user" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-1)">👨‍💻</span>
+          <div class="chat-bubble">对啊！我的指令文件有 20,000 行。我觉得信息越多，AI 就越聪明。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">这就是问题。你不是在教它，你是在<strong>淹没</strong>它。答案不是更多信息，而是<strong>在对的时刻给对的信息</strong>。</div>
+        </div>
+        <div class="chat-message" data-sender="garry" style="display:none">
+          <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+          <div class="chat-bubble">这个"在对的时刻给对的信息"的机制，叫做 <strong>Resolver</strong>——一张 200 行的路由表，取代了 20,000 行的指令。</div>
+        </div>
+      </div>
+
+      <div class="chat-typing" style="display:none">
+        <span class="chat-avatar" style="background: var(--color-actor-2)">🏗️</span>
+        <div class="chat-typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="chat-next-btn">下一条 →</button>
+        <button class="chat-all-btn">全部显示</button>
+        <button class="chat-reset-btn">重置</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-architecture" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">03 · ARCHITECTURE OVERVIEW</span>
+    <h2>Resolver 全景：分形路由</h2>
+
+    <!-- 先给类比，再给抽象 (learning rule: analogy_before_abstract) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">先想象一家医院</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">你走进一家大医院，不会直接冲进手术室。你先到<strong>挂号台</strong>——它看你的症状，决定你该去哪个科室。到了科室，<strong>分诊台</strong>再看你的具体情况，安排你见哪位医生。见到医生后，医生内部还有<strong>自己的判断流程</strong>——先做什么检查、再看什么指标。</p>
+          <p class="bionic-target">三层路由，每一层做同一件事：<strong>根据你的情况，把你送到对的地方</strong>。</p>
+          <p class="bionic-target">Garry Tan 发现，AI Agent 系统也需要这样的三层路由。他把它叫做 <span class="term" data-definition="Resolver = Re(再次) + Solve(解决) + -r(执行者) = 解决路由问题的东西。在 AI 系统中，它是一张路由表：任务类型 X 来了 → 先加载文档 Y。">Resolver</span>（路由器）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三层架构图 (learning rule: layer_explain_three_parts) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">AI Agent 的三层路由</h3>
+
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🏥 第一层：Skill Resolver（技能路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在 <code>AGENTS.md</code> 文件里，是一张"任务→技能"的对照表。</p>
+            <p class="bionic-target"><strong>职责</strong>：用户说了一句话，它判断该调用哪个技能。"谁是张三？" → brain-ops 技能。"帮我整理这篇 PDF" → pdf-ingest 技能。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>总调度</strong>——相当于医院挂号台，决定你去哪个科室。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">📂 第二层：Filing Resolver（归档路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在 <code>RESOLVER.md</code> 文件里，是一张"内容类型→存放目录"的对照表。</p>
+            <p class="bionic-target"><strong>职责</strong>：信息要写入知识库时，它判断该存到哪个目录。人物 → <code>people/</code>。公司 → <code>companies/</code>。政策分析 → <code>civic/</code>。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>档案管理员</strong>——相当于科室分诊台，决定病历归到哪个科。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔀 第三层：Context Resolver（上下文路由）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target"><strong>内容</strong>：住在每个技能文件内部，是技能内部的子路由。</p>
+            <p class="bionic-target"><strong>职责</strong>：一个技能被激活后，它内部再分流。比如"行政助理"技能里：邮件处理走一条路，日程安排走另一条路，签名追踪走第三条路。</p>
+            <p class="bionic-target"><strong>地位</strong>：<strong>专科医生的诊断流程</strong>——科室内部的细分判断。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关键洞察 -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">为什么叫"分形"？</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"Resolvers compose. They exist at every layer of the system, not just the top... It's resolvers all the way down."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target"><span class="term" data-definition="Fractal = 分形。数学概念，指一个结构在不同尺度上重复自身的模式。这里指 Resolver 在系统的每一层都存在，且做同样的事。">分形（Fractal）</span>就是"放大看，每一层都长得一样"。Resolver 在顶层、中层、底层都存在，每一层做同一件事：<strong>看到输入 → 送到对的地方</strong>。这种统一的架构让系统从 5 个技能扩展到 50 个都不会乱。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 概念预览 (learning rule: concept_preview_before_usage) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">接下来 4 个模块，每个深入讲一个 Resolver 的关键问题</h3>
+      <div class="card-grid stagger-children">
+        <div class="card animate-in">
+          <div class="card-icon">📚</div>
+          <h3>Context Cramming</h3>
+          <p>上下文填鸭。把 20,000 行指令塞给模型，反而让它变蠢——这是 Resolver 要解决的根本问题。</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">📁</div>
+          <h3>Filing Rules</h3>
+          <p>归档规则。如果每个技能自己决定文件存哪里，系统会慢慢变成垃圾抽屉——一条共享规则修了 10 个技能。</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">🔍</div>
+          <h3>Trigger Evals</h3>
+          <p>触发测试。技能存在但 Resolver 不知道 = 医院有医生但电话簿里没登记。怎么发现和修复这种"暗能力"？</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">🌱</div>
+          <h3>Context Rot</h3>
+          <p>上下文腐烂。Day 1 完美的 Resolver，90 天后变成历史文档。怎么让路由表自己维护自己？</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-cramming" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">04 · CONCEPT</span>
+    <h2>Context Cramming：上下文填鸭</h2>
+
+    <!-- 1. Failure case opening (learning rule: failure_case_opening) -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有 Resolver 会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">"My CLAUDE.md was 20,000 lines. I'm not proud of this. Every quirk, every pattern, every lesson... I kept adding. The file kept growing. It felt productive."</p>
+          <p class="bionic-target">Garry Tan 把自己遇到过的每一条经验、每一个 edge case、每一条代码规范，全部塞进了一个 20,000 行的指令文件里。</p>
+          <p class="bionic-target">结果呢？<strong>"The model's attention degraded. Responses got slower and less precise. Claude Code literally told me to cut it back."</strong></p>
+          <p class="bionic-target">AI 模型自己跳出来说："你能不能少说点？"——你就知道事情有多离谱了。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"You can't make someone smarter by shouting louder. You make them smarter by giving them the right book at the right moment."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象明天要考试。<strong>填鸭</strong>的做法是把整本 500 页的教材塞给你说"全背了"。<strong>Resolver</strong> 的做法是给你一张考点索引卡——"第三章重点看公式 A，第七章重点看定理 B"。信息量一样，但索引卡让你知道<strong>现在该看哪一页</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Context = Con(一起) + Text(文本) = 上下文。AI 模型在回答问题时能"看到"的所有信息。">Context（上下文）</span>：AI 模型在回答你问题时能"看到"的所有信息。就像你考试时桌上摊开的所有资料——摊太多反而找不到有用的。</p>
+          <p class="bionic-target"><span class="term" data-definition="Context Window = 上下文窗口。模型一次能处理的信息总量上限，就像一张桌子的面积——放不下了就要拿走一些。">Context Window（上下文窗口）</span>：模型一次能处理的信息总量，有容量上限。就像桌子面积——桌上资料堆满了，新资料就放不下了。</p>
+          <p class="bionic-target"><span class="term" data-definition="Cramming = Cram(塞满/填鸭) + -ing = 填鸭式学习。这里指把大量信息一股脑塞进上下文窗口。">Cramming（填鸭）</span>：把大量信息不加筛选地塞进 AI 的上下文窗口。短期看好像"全都有了"，实际效果是模型注意力分散，抓不住重点。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：20,000 行 → 200 行</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">❌ 之前：20,000 行 CLAUDE.md</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">所有知识塞在一个文件里。模型每次对话都要"读"完 20,000 行才能开始工作。结果：变慢、变笨、变不准。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">💡 顿悟：不需要全读</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">模型不需要一次知道所有事。它只需要在<strong>处理某个任务时</strong>，知道<strong>那个任务</strong>相关的信息。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ 之后：200 行 Resolver</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">一个简短的决策树取代了 20,000 行：</p>
+            <p class="bionic-target" style="font-family:var(--font-mono);font-size:0.9em;background:var(--color-bg);padding:12px;border-radius:8px;">
+              是人物？ → 读 /people/ 目录<br>
+              是公司？ → 读 /companies/ 目录<br>
+              是政策分析？ → 读 /civic/ 目录
+            </p>
+            <p class="bionic-target">20,000 行的知识还在，只是按需加载——模型的注意力不再被淹没。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions (max 2) -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>想想你自己用 AI 工具的场景。你有没有过"把一大段指令贴给 AI"的经历？如果用 Resolver 的思路，你会怎么把这些指令拆分成"按需加载"的小文档？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>Garry Tan 说 20,000 行指令让模型变笨。但如果未来模型的 Context Window 变成无限大呢？Resolver 还有存在的必要吗？为什么？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-cramming">
+      <p class="quiz-question">Garry Tan 的 CLAUDE.md 从 20,000 行减到 200 行后，系统为什么变好了？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为删掉了 99% 的知识，模型要处理的信息少了
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为 200 行里只保留了最重要的指令
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为知识没有删，只是从"全部塞给模型"变成了"按需加载"
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为模型升级了，处理速度更快了
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-filing" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">05 · CONCEPT</span>
+    <h2>Filing Rules：归档规则</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有归档规则会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">Garry Tan 让 AI 整理一篇政策分析文章——Will Manidis 写的《No New Deal for OpenAI》，剖析 OpenAI 的产业政策。</p>
+          <p class="bionic-target">AI 把它存到了 <code>sources/</code>（原始数据目录，放 CSV、API 导出这类东西）。</p>
+          <p class="bionic-target">错了。政策分析应该存在 <code>civic/</code>（政策与政治分析目录）。</p>
+          <p class="bionic-target">为什么搞错了？因为那个技能里<strong>写死了</strong>默认路径 <code>brain/sources/</code>。它根本没去查 Resolver。<strong>"It fell back to sources/ the way a lazy intern throws everything in the 'misc' folder."</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A slow, silent drift where information goes to the wrong place, connections don't form, and the knowledge base gradually becomes a junk drawer with 14,700 files in it."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象一家公司没有统一的文件管理规范。销售部把合同存在"客户"文件夹，法务存在"合同"文件夹，财务存在"应收"文件夹。同一份合同三个地方都有一份，但需要的时候<strong>谁都找不到最新版</strong>。更可怕的是：这不是一次性的错误，而是<strong>每天都在悄悄发生</strong>的慢性退化。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Hardcoded = Hard(硬/固定的) + Coded(编码的) = 硬编码。把一个值直接写死在代码或指令里，不能灵活变化。">Hardcoded（硬编码）</span>：把路径写死在技能文件里，比如"所有输入都存到 sources/"。问题是：不同类型的内容需要存到不同的地方，写死一个路径就丧失了灵活性。</p>
+          <p class="bionic-target"><span class="term" data-definition="Filing = File(文件/归档) + -ing = 归档。把信息按类别存放到正确位置的过程。">Filing（归档）</span>：把信息存放到正确位置的过程。听起来很无聊，但在 AI 知识库里，存错位置 = 以后搜不到 = 知识丢失。</p>
+          <p class="bionic-target"><span class="term" data-definition="Whack-a-mole = 打地鼠。一种游戏，地鼠从不同洞里冒出来，你打了一个另一个又冒出来。比喻逐个修 bug 永远修不完。">Whack-a-mole（打地鼠）</span>：逐个修复问题——修了 A 技能的归档，B 技能又出问题。Garry Tan 说这不是正确做法。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：一条规则修了 10 个技能</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔍 审计：13 个技能，只有 3 个查了 Resolver</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">Garry Tan 审计了所有写入知识库的技能——文章、PDF、会议记录、视频、投资更新、语音笔记、推文。13 个技能里，<strong>只有 3 个</strong>会先查 Resolver 再决定存到哪里。</p>
+            <p class="bionic-target">其余 10 个？全是硬编码路径。每个都是一颗等爆的定时炸弹。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">❌ 错误做法：逐个修（打地鼠）</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">单独修每个技能的归档逻辑？修了 A，B 又会漂移。这是<span class="term" data-definition="Whack-a-mole = 打地鼠策略。只治标不治本，修一个问题另一个又冒出来。">打地鼠（Whack-a-mole）</span>。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ 正确做法：一份共享规则 + 一条强制令</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">创建 <code>_brain-filing-rules.md</code>，记录所有常见归档错误。然后给每个技能加两行强制令：</p>
+            <p class="bionic-target" style="font-family:var(--font-mono);font-size:0.9em;background:var(--color-bg-warm);padding:12px;border-radius:8px;">
+              "Before creating any new brain page, read RESOLVER.md and skills/_brain-filing-rules.md.<br>
+              File by primary subject, not by source format or skill name."
+            </p>
+            <p class="bionic-target"><strong>一条规则，10 个技能全修好。零误归档。</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 04（<em>Context Cramming</em>）：Resolver 把 20,000 行变成了 200 行。现在归档规则又在 Resolver 之上加了一层约束。这两层解决的是同一个问题还是不同问题？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>"File by primary subject, not by source format or skill name." 这条规则在什么情况下会失效？比如一篇文章既是政策分析又是人物特稿，该怎么办？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-filing">
+      <p class="quiz-question">Will Manidis 的政策分析文章被存到了 <code>sources/</code> 而不是 <code>civic/</code>。根据 Garry Tan 的分析，最根本的原因是什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          AI 模型判断错误，认为政策分析属于原始数据
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          技能里硬编码了默认路径，根本没有查询 Resolver
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          RESOLVER.md 里没有 civic/ 目录的规则
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          sources/ 和 civic/ 的分类标准不够清晰
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-trigger" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">06 · CONCEPT</span>
+    <h2>Trigger Evals & Check-Resolvable：触发测试 & 可达性审计</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有触发测试会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">Garry Tan 的团队给 AI 助理做了一个签名追踪系统——追踪 DocuSign 截止日期、提醒未签文件。<strong>完美运行</strong>。</p>
+          <p class="bionic-target">但当有人问 "check my signatures" 时，系统一脸茫然。</p>
+          <p class="bionic-target">原因：Resolver 里没有"签名"相关的触发词。技能存在，能力存在，但系统<strong>不知道自己有这个能力</strong>。</p>
+          <p class="bionic-target"><strong>"It's like having a surgeon on staff but not listing them in the hospital directory."</strong></p>
+          <p class="bionic-target">比没有这个技能更糟——因为你<strong>以为</strong>系统能处理签名，但它不能。你不会去建一个"已经存在"的东西。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A skill that exists but isn't reachable creates the illusion of capability. You think the system handles signatures. It doesn't. And you don't find out until the moment it matters."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">消防演习。如果你从不做消防演习，你不知道：三楼的灭火器是坏的，后门钥匙不在该在的地方，新来的员工不知道逃生路线。这些问题<strong>在没有火灾时</strong>看起来都不存在。<span class="term" data-definition="Trigger Eval = Trigger(触发) + Eval(Evaluation的缩写，评估) = 触发测试。用预设的输入测试系统能否正确触发对应的技能。">Trigger Eval（触发测试）</span>就是定期做的"消防演习"——不是等出事了才发现灭火器坏了。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Trigger = 触发器/触发条件。用户说了什么话或做了什么动作时，系统应该激活哪个技能。比如'check my signatures'应该触发签名追踪技能。">Trigger（触发器）</span>：用户的某句话或某个动作，应该激活某个技能。比如 "check my signatures" 应该触发签名追踪。如果 Resolver 里没有这个触发条件，技能就是"隐形"的。</p>
+          <p class="bionic-target"><span class="term" data-definition="False Negative = False(错误的) + Negative(否定) = 假阴性。本该触发的技能没有触发——该响应的没响应。">False Negative（假阴性）</span>：该触发的技能没触发。用户说 "check my signatures"，系统没反应。原因：触发描述里没有"signatures"这个关键词。</p>
+          <p class="bionic-target"><span class="term" data-definition="False Positive = False(错误的) + Positive(肯定) = 假阳性。不该触发的技能被错误触发——响应了不该响应的东西。">False Positive（假阳性）</span>：错误的技能被触发了。用户说"查投资更新的邮件"，本该由 investor-update-ingest 处理，却被 pdf-ingest 抢走了。原因：两个触发条件有重叠。</p>
+          <p class="bionic-target"><span class="term" data-definition="Check-Resolvable = Check(检查) + Resolvable(可解析的) = 可达性检查。一个元技能，遍历所有技能文件，检查每个技能是否能通过 Resolver 被触发到。">Check-Resolvable（可达性审计）</span>：一个"检查检查者"的元技能——它遍历所有技能，验证每个都能通过 Resolver 被触达。发现不了的技能就是"暗能力"。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：40 个技能，6 个是"黑暗"的</h3>
+
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">Garry Tan 建了一个测试套件——50 条"用户输入 → 期望触发的技能"：</p>
+        </div>
+      </div>
+
+      <div class="card-grid stagger-children" style="margin-top:16px;">
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"check my signatures"</h3>
+          <p>期望 → executive-assistant（签名追踪部分）</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"who is Pedro Franceschi"</h3>
+          <p>期望 → brain-ops → gbrain search</p>
+        </div>
+        <div class="card animate-in">
+          <div class="card-icon">💬</div>
+          <h3>"save this article to brain"</h3>
+          <p>期望 → idea-ingest + RESOLVER.md</p>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in" style="margin-top:16px;">
+        <div class="translation-plain">
+          <p class="bionic-target">然后他跑了 <span class="term" data-definition="Meta-skill = Meta(关于自身的) + Skill(技能) = 元技能。一个检查其他技能是否正常运作的技能——检查检查者。">check-resolvable</span>（元技能），遍历整个链路：AGENTS.md → 技能文件 → 代码。</p>
+          <p class="bionic-target"><strong>结果：40+ 技能中，6 个完全不可达。15% 的能力是"黑暗"的。</strong></p>
+          <p class="bionic-target">一个航班追踪器没人能通过语音触发。一个内容创意生成器只在定时任务里跑，不能手动调用。一个引用修复工具存在于技能目录里但 Resolver 里根本没登记。</p>
+          <p class="bionic-target">修复方式？只是在 AGENTS.md 里加了触发条件。<strong>改 Markdown，不改代码。一个小时搞定。</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 05（<em>Filing Rules</em>）：归档规则靠一条强制令解决。触发测试的问题能不能也用同样的方法——加一条"每个新技能必须注册触发条件"的强制令？为什么 Garry Tan 还要额外建 check-resolvable？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>15% 的能力是"暗"的——这个数字让你惊讶吗？在你用过的工具/软件中，是否也有类似的"隐藏功能"现象？那些工具是怎么处理的（或者没处理）？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-trigger">
+      <p class="quiz-question">Garry Tan 的签名追踪技能运行正常但用户无法通过对话触发它。根据文章，这比"没有签名追踪功能"更糟糕，为什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为开发这个技能浪费了时间和资源
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为用户会对系统失去信任
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为你以为系统已经能处理签名，所以不会去建一个"已经存在"的功能——能力的幻觉比缺失更危险
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为不可达的技能会消耗系统计算资源
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-rot" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">07 · CONCEPT</span>
+    <h2>Context Rot：上下文腐烂</h2>
+
+    <!-- 1. Failure case opening -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">没有维护机制会怎样？</h3>
+      <div class="translation-block">
+        <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+          <p class="bionic-target">即使你建了完美的 Resolver，即使通过了所有触发测试——<strong>90 天后它就会过期</strong>。</p>
+          <p class="bionic-target"><strong>"Day 1, the routing table is perfect... Day 30, three new skills exist that nobody added to the resolver... Day 60, two trigger descriptions don't match how users actually phrase things... Day 90, the resolver is a historical document."</strong></p>
+          <p class="bionic-target">Garry Tan 发现团队在绕过 Resolver，直接手动指定技能路径——"read skills/flight-tracker/SKILL.md"。系统运作是因为<strong>人记住了</strong>该调哪个技能。</p>
+          <p class="bionic-target"><strong>"That's not a system. That's a person with a filing cabinet."</strong>（那不是系统，那是一个人加一个文件柜。）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Concept ↔ Analogy pair -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">概念 ↔ 类比</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"The skill handles 'track this flight' but users say 'is my flight delayed?' The description says one thing. The user says another. The skill doesn't fire."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">花园。你精心种好了所有花，第一天非常漂亮。但如果从不除草、不浇水、不修剪——一个月后杂草冒出来，两个月后杂草和花一样多，三个月后花园变成荒地。Resolver 也一样：<strong>新技能不断出现但没人注册，用户措辞变化但触发描述没更新</strong>，路由表悄悄变成了一份过期的历史文档。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Term-level definitions -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">术语拆解</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target"><span class="term" data-definition="Context Rot = Context(上下文) + Rot(腐烂/腐化) = 上下文腐烂。路由表、文档或指令随时间失效的现象——不是突然坏掉，而是慢慢过期。">Context Rot（上下文腐烂）</span>：路由表随时间慢慢失效的现象。不是某一刻突然坏掉，而是每天偏离一点点，直到完全不可靠。</p>
+          <p class="bionic-target"><span class="term" data-definition="RLM = Reinforcement Learning from Monitoring = 从监控中强化学习。系统观察自己的任务分发记录，自动改写触发描述以提高匹配率。">RLM（监控强化学习）</span>：Garry Tan 提出的愿景——让 Resolver 观察自己的"交通流量"，自动修正错误。800 次任务分发后，系统发现 "is my flight on time" 从没触发 flight-tracker 但 "check my flight" 能触发，于是<strong>自动更新触发描述</strong>。</p>
+          <p class="bionic-target"><span class="term" data-definition="Self-healing = Self(自我) + Healing(修复) = 自愈。系统能自动发现并修复自身问题，不需要人类手动干预。">Self-healing（自愈）</span>：系统能自动发现和修复自身的路由问题。目前还是愿景，但 Claude Code 的 AutoDream 系统（空闲时自动整理记忆）是一个原始版本。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Article example: 90-day decay timeline -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">文章实例：腐烂的 90 天时间线</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">✅ Day 1：完美</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">每个技能都已注册。每个触发条件都准确。每条路径都能走通。你觉得自己是天才。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">⚠️ Day 30：裂缝出现</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">三个新技能被创建了——有的是为了应对突发需求，有的是凌晨 3 点的自动任务生成的。<strong>没有人更新 Resolver。</strong></p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🟡 Day 60：措辞漂移</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">触发描述写的是 "track this flight"，但用户说的是 "is my flight delayed?"——同一个意思，不同的措辞。技能不触发。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">🔴 Day 90：历史文档</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">Resolver 变成了系统<strong>过去</strong>能做什么的记录，不是现在能做什么。人们开始手动指定技能路径——"这不是系统，这是一个人加一个文件柜。"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RLM Vision -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">终极愿景：自愈 Resolver</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"A resolver that learns from its own traffic. That's the endgame for agent governance."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">通俗解释</div>
+          <p class="bionic-target">想象一个花园，它能<strong>自动除草</strong>。系统观察 800 次任务分发，发现哪些触发成功、哪些失败、哪些任务没有匹配到任何技能。然后自动改写 Resolver。"is my flight on time" 触发了 0 次？加进去。pdf-ingest 抢了 investor-update-ingest 的活？调优先级。</p>
+          <p class="bionic-target">Garry Tan 坦诚地说：<strong>"This is forward-looking. We haven't fully built it."</strong>（这是前瞻性的，我们还没完全做出来。）但方向已经清晰。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bloom questions -->
+    <div class="bloom-container animate-in">
+      <div class="bloom-header"><h4>深度思考</h4></div>
+      <div class="bloom-question" data-level="3">
+        <span class="bloom-level-label" style="color:#BF9530">应用</span>
+        <p>回想模块 06（<em>Trigger Evals</em>）：触发测试能发现"技能不可达"的问题。但 Context Rot 的问题是触发描述随时间变得不匹配。这两种问题，哪种更容易被发现？哪种更危险？</p>
+      </div>
+      <div class="bloom-question" data-level="5">
+        <span class="bloom-level-label" style="color:#D94F30">评估</span>
+        <p>自愈 Resolver 的 RLM 方案听起来很美，但有没有风险？如果系统基于"过去的流量"自动改写路由，会不会强化已有的使用模式而忽略新需求？</p>
+      </div>
+    </div>
+
+    <!-- 6. Quiz -->
+    <div class="quiz-container" id="quiz-rot">
+      <p class="quiz-question">Garry Tan 发现团队在直接手动指定 "read skills/flight-tracker/SKILL.md" 而不是通过 Resolver 路由。他为什么说这"不是一个系统"？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定比 Resolver 路由更慢
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定会导致技能执行出错
+        </button>
+        <button class="quiz-option" data-correct="true" onclick="checkQuiz(this)">
+          因为系统运作依赖于人记住该调哪个技能——人不在系统就瘫痪，这不是自动化
+        </button>
+        <button class="quiz-option" data-correct="false" onclick="checkQuiz(this)">
+          因为手动指定绕过了安全检查
+        </button>
+      </div>
+      <div class="quiz-feedback" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-connections" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">08 · CONNECTIONS</span>
+    <h2>四个概念的关系图谱</h2>
+
+    <div class="screen animate-in">
+      <h3 class="screen-heading">递进关系：每一步解决前一步暴露的问题</h3>
+
+      <div class="mindmap">
+        <div class="mindmap-center">
+          <span class="mindmap-core">🧭 Resolver：路由表</span>
+        </div>
+        <div class="mindmap-branches stagger-children">
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">📚</div>
+            <div class="mindmap-branch-title">Context Cramming → Resolver</div>
+            <div class="mindmap-branch-desc">问题：20,000 行指令淹没模型。解法：用 200 行路由表按需加载。<strong>从"全给"到"给对的"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">📁</div>
+            <div class="mindmap-branch-title">Resolver → Filing Rules</div>
+            <div class="mindmap-branch-desc">问题：有了 Resolver 但技能不查它，各自硬编码路径。解法：共享归档规则 + 强制查询令。<strong>从"有路由"到"全都用路由"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">🔍</div>
+            <div class="mindmap-branch-title">Filing Rules → Trigger Evals</div>
+            <div class="mindmap-branch-desc">问题：技能都用路由了，但有的技能从未被注册。解法：触发测试 + check-resolvable 元技能。<strong>从"都用路由"到"路由完整"。</strong></div>
+          </div>
+          <div class="mindmap-branch animate-in">
+            <div class="mindmap-branch-icon">🌱</div>
+            <div class="mindmap-branch-title">Trigger Evals → Context Rot</div>
+            <div class="mindmap-branch-desc">问题：路由完整了，但随时间腐烂。解法：定期审计 + 自愈 Resolver 愿景。<strong>从"一次性完整"到"持续完整"。</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The progression insight -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">一条故事线：从"聪明但混乱"到"自动进化"</h3>
+      <div class="flow-container" id="flow-progression">
+        <div class="flow-header">
+          <h3 class="flow-title">Resolver 成熟度阶梯</h3>
+          <button class="flow-play-btn" onclick="startFlow('flow-progression')">▶ Play</button>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-node" data-step="1">
+            <div class="flow-node-icon">😵</div>
+            <div class="flow-node-label">Lv0: 填鸭<br><small>20K 行全塞</small></div>
+          </div>
+          <div class="flow-arrow" data-step="2">→</div>
+          <div class="flow-node" data-step="3">
+            <div class="flow-node-icon">🗺️</div>
+            <div class="flow-node-label">Lv1: 路由表<br><small>200 行按需加载</small></div>
+          </div>
+          <div class="flow-arrow" data-step="4">→</div>
+          <div class="flow-node" data-step="5">
+            <div class="flow-node-icon">📋</div>
+            <div class="flow-node-label">Lv2: 强制执行<br><small>共享规则+强制令</small></div>
+          </div>
+          <div class="flow-arrow" data-step="6">→</div>
+          <div class="flow-node" data-step="7">
+            <div class="flow-node-icon">🔍</div>
+            <div class="flow-node-label">Lv3: 测试审计<br><small>触发测试+可达性</small></div>
+          </div>
+          <div class="flow-arrow" data-step="8">→</div>
+          <div class="flow-node" data-step="9">
+            <div class="flow-node-icon">🌱</div>
+            <div class="flow-node-label">Lv4: 自愈<br><small>从流量中学习</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-reference to architecture -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">回顾架构全景（模块 03）</h3>
+      <div class="translation-block">
+        <div class="translation-plain">
+          <p class="bionic-target">这 4 个概念解决的都是同一个核心问题：<strong>怎么让"在对的时刻给对的信息"这件事可靠地发生</strong>。</p>
+          <p class="bionic-target">而且，这 4 个问题在 Resolver 的<strong>每一层</strong>都会出现——Skill Resolver 会腐烂，Filing Resolver 会腐烂，技能内部的 Context Resolver 也会腐烂。分形结构意味着同样的解决方案可以应用在每一层。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-ba" style="background: var(--color-bg);">
+  <div class="container">
+    <span class="label">09 · BEFORE → AFTER</span>
+    <h2>读前 vs 读后</h2>
+
+    <div class="ba-grid">
+      <div class="ba-card ba-card--before animate-in">
+        <div class="ba-label">❌ 读之前你可能认为</div>
+        <div class="ba-item">AI 效果不好是因为模型不够聪明，需要更大的模型</div>
+        <div class="ba-item">给 AI 的信息越多越好，上下文越丰富越准确</div>
+        <div class="ba-item">技能建好了就行了，AI 自然会调用</div>
+        <div class="ba-item">系统搭好一次就可以一直用</div>
+        <div class="ba-item">"Resolver"是一个高深的编程概念，和我无关</div>
+      </div>
+      <div class="ba-card ba-card--after animate-in">
+        <div class="ba-label">✅ 读完之后你会知道</div>
+        <div class="ba-item">模型不是不聪明——是被噪音淹没了。20K 行 → 200 行后立刻变好</div>
+        <div class="ba-item">不是"给多少"而是"什么时候给什么"。按需加载 > 全部塞进去</div>
+        <div class="ba-item">技能不注册到 Resolver 就是"暗能力"——存在但不可达，比没有更危险</div>
+        <div class="ba-item">Resolver 会腐烂。90 天不维护就变成历史文档。需要定期审计甚至自愈机制</div>
+        <div class="ba-item">Resolver 就是一个 Markdown 决策树——200 行文本，任何人都能写</div>
+      </div>
+    </div>
+
+    <div class="scenario-tags" style="margin-top:24px;">
+      <span class="scenario-tag">👩‍💻 用 Claude Code / Cursor 的开发者</span>
+      <span class="scenario-tag">🤖 正在搭 AI Agent 的创业者</span>
+      <span class="scenario-tag">📊 管理 AI 工具流程的产品经理</span>
+      <span class="scenario-tag">🧠 对 AI 架构感兴趣的学习者</span>
+      <span class="scenario-tag">🏗️ 搭建知识管理系统的人</span>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-summary" style="background: var(--color-bg-warm);">
+  <div class="container">
+    <span class="label">10 · SUMMARY</span>
+    <h2>总结 + 行动清单</h2>
+
+    <!-- Key pattern from the article -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">Garry Tan 的 5 条 Resolver 实践</h3>
+      <div class="journey">
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">1️⃣ 按需加载，不要填鸭</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">"Load the right context at the right moment. Don't cram." 把指令拆成小文档，用路由表按任务类型加载。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">2️⃣ 强制所有技能查询 Resolver</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">"Mandate that every skill consults the resolver. Don't trust individual filing logic." 不要相信每个技能自己的归档判断。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">3️⃣ 测试路由，不只测输出</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">"Test the routing, not just the output. Trigger evals." 50 条测试用例：输入 X → 期望技能 Y。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">4️⃣ 审计可达性，每周一次</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">"Audit reachability. Check-resolvable. Weekly." 跑一个元技能遍历全链路，找出"暗能力"。</p>
+          </div>
+        </div>
+        <div class="journey-step animate-in">
+          <div class="journey-step-title">5️⃣ 让 Resolver 从流量中学习</div>
+          <div class="journey-step-desc">
+            <p class="bionic-target">"Make the resolver learn from its own traffic. The endgame." 目前是愿景，但方向清晰：路由表应该自己维护自己。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-sentence takeaway -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">一句话总结</h3>
+      <div class="translation-block">
+        <div class="translation-original">
+          <div class="translation-label">原文</div>
+          <p class="bionic-target">"Almost nobody is building them explicitly. Everyone is cramming 20,000 lines into the system prompt and wondering why the model seems dumber than it should be. The model isn't dumb. It's drowning. Give it a routing table and watch what happens."</p>
+        </div>
+        <div class="translation-plain">
+          <div class="translation-label">翻译</div>
+          <p class="bionic-target">几乎没有人在认真构建 Resolver。大家都在把 20,000 行指令塞进系统提示词，然后纳闷"为什么模型看起来比它应该的蠢？"模型不蠢。它在<strong>溺水</strong>。给它一张路由表，看看会发生什么。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer (must be inside last section) -->
+    <div class="footer-inner">
+      <p>Interactive learning guide generated with ⚡</p>
+      <div class="footer-links">
+        <span>Skill Author: <a href="https://github.com/AlineFan" target="_blank">@AlineFan</a></span>
+        <span class="footer-sep">·</span>
+        <span>Source: <a href="https://x.com/garrytan/status/2044479509874020852" target="_blank">Original Article</a></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+  <!-- Original text bilingual view -->
+  <div id="original-text" class="tab-content" style="display:none">
+
+    <article class="original-article">
+
+      <div class="original-section">
+        <h1 class="original-title">Resolvers: The Routing Table for Intelligence</h1>
+        <div class="original-meta">Garry Tan · 2026-04-16 · X Article</div>
+      </div>
+
+      <div class="original-section">
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>In "<a href="https://x.com/garrytan/status/2042925773300908103">Thin Harness, Fat Skills</a>", I introduced five definitions for building agent systems that actually work. Skills got all the attention. People bookmarked the skill-as-method-call pattern, the diarization concept, the thin harness architecture. Good. Those matter.</p>
+            <p>But the one that got almost no attention is the one that matters most. Resolvers. And the reason they got ignored is the same reason they're so important: they're invisible when they work, and catastrophic when they don't.</p>
+            <p>A resolver is a routing table for context. When task type X appears, load document Y first. That's it. One sentence. But that one sentence is the difference between an agent that compounds intelligence and an agent that slowly forgets what it knows.</p>
+            <p>This is the story of how I learned that the hard way.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>在《<a href="https://x.com/garrytan/status/2042925773300908103">Thin Harness, Fat Skills</a>》中，我提出了构建有效 Agent 系统的五个定义。Skill 获得了最多关注——大家收藏了"技能即方法调用"模式、Diarization 概念、瘦框架架构。很好，这些很重要。</p>
+            <p>但最被忽视的那个，反而是最重要的。Resolver。它被忽视的原因，恰恰是它如此重要的原因：<strong>正常运作时看不见，出问题时是灾难</strong>。</p>
+            <p>Resolver 是上下文的路由表。当任务类型 X 出现时，先加载文档 Y。就这样。一句话。但这一句话，决定了你的 Agent 是越用越聪明，还是慢慢忘掉自己会什么。</p>
+            <p>这是我用惨痛经历学到这一点的故事。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The 20,000-line confession<span class="original-heading-zh">20,000 行的坦白</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>My CLAUDE.md was 20,000 lines.</p>
+            <p>I'm not proud of this. Every quirk, every pattern, every lesson I'd ever encountered with Claude Code, every convention for my codebase, every edge case I'd been burned by. I kept adding. The file kept growing. It felt productive. It felt like I was making the model smarter.</p>
+            <p>I wasn't. I was drowning it.</p>
+            <p>The model's attention degraded. Responses got slower and less precise. Claude Code literally told me to cut it back. That's when you know you've gone too far — the AI is telling you to stop talking.</p>
+            <p>The instinct is natural. You want the model to know everything. So you cram everything into the system prompt, the instructions file, the context window. You're trying to make the model omniscient by proximity. It doesn't work. You can't make someone smarter by shouting louder. You make them smarter by giving them the right book at the right moment.</p>
+            <p>The fix was about 200 lines. A numbered decision tree. Pointers to documents. When the model needs to file something, it walks the tree:</p>
+            <ul>
+              <li>Is it a person? → /people/ directory</li>
+              <li>A company? → /companies/ directory</li>
+              <li>A policy analysis? → /civic/ directory</li>
+            </ul>
+            <p>Twenty thousand lines of knowledge, accessible on demand, without polluting the context window.</p>
+            <p>That 200-line file is the resolver. It replaced 20,000 lines of instructions. And the system immediately got better — faster responses, more accurate filing, fewer hallucinations. Not because the model got smarter. Because I stopped blinding it with noise.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我的 CLAUDE.md 有 20,000 行。</p>
+            <p>我并不为此自豪。我在 Claude Code 中遇到的每一个怪癖、每一种模式、每一个教训、代码库的每一条规范、每一个踩过的坑——全塞进去了。文件不断膨胀。感觉很有成效，感觉在让模型变聪明。</p>
+            <p>并没有。我在淹没它。</p>
+            <p>模型的注意力退化了。响应变慢、变不准。Claude Code 直接告诉我要缩减。当 AI 都在叫你闭嘴时，你就知道事情做过头了。</p>
+            <p>这种本能很自然。你希望模型什么都知道。于是你把一切塞进系统提示词、指令文件、上下文窗口里。你想通过"物理接近"让模型全知全能。行不通。<strong>你不能通过更大声地喊来让一个人变聪明。你得在对的时刻递给他对的那本书。</strong></p>
+            <p>修复方案是大约 200 行。一棵编号决策树，指向各种文档。模型需要归档时，走这棵树：</p>
+            <ul>
+              <li>是人物？ → /people/ 目录</li>
+              <li>是公司？ → /companies/ 目录</li>
+              <li>是政策分析？ → /civic/ 目录</li>
+            </ul>
+            <p>20,000 行的知识，按需访问，不再污染上下文窗口。</p>
+            <p>那个 200 行的文件就是 Resolver。它取代了 20,000 行的指令。系统立刻变好了——响应更快、归档更准、幻觉更少。不是因为模型变聪明了，而是因为我不再用噪音蒙蔽它了。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The misfiling that revealed everything<span class="original-heading-zh">一次误归档揭露了一切</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>I asked my agent to ingest Will Manidis's essay "No New Deal for OpenAI" — a devastating policy analysis of OpenAI's industrial policy brief. It's the kind of piece that breaks down a company's regulatory strategy, maps the political implications, names the institutional actors. Sharp civic analysis.</p>
+            <p>The agent filed it in <code>sources/</code>.</p>
+            <p>Wrong. <code>sources/</code> is for raw data dumps and bulk imports. CSV files. API exports. Scraped datasets. This was political analysis — it belongs in <code>civic/</code>, where policy pieces, political actors, and institutional dynamics live.</p>
+            <p>Why did it happen? The idea-ingest skill had hardcoded <code>brain/sources/</code> as the default directory. It didn't consult the resolver. It had its own half-assed filing logic baked into the skill itself. When no explicit path was given, it fell back to <code>sources/</code> the way a lazy intern throws everything in the "misc" folder.</p>
+            <p>One misfiled article. I could have fixed it and moved on. Instead I pulled the thread.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我让 Agent 收录 Will Manidis 的文章《No New Deal for OpenAI》——一篇对 OpenAI 产业政策简报的犀利政策分析。这种文章拆解公司的监管策略，描绘政治影响，点名制度参与者。典型的公民分析。</p>
+            <p>Agent 把它存到了 <code>sources/</code>。</p>
+            <p>错了。<code>sources/</code> 是放原始数据转储和批量导入的——CSV 文件、API 导出、爬取的数据集。这是政策分析，应该放在 <code>civic/</code>，那里放的是政策分析、政治人物和制度动态。</p>
+            <p>为什么会搞错？因为 idea-ingest 技能里<strong>硬编码</strong>了 <code>brain/sources/</code> 作为默认目录。它根本没查 Resolver。它自己内置了一套半吊子归档逻辑。没给明确路径时，它就像一个懒惰的实习生把所有东西扔进"杂项"文件夹一样，默认存到 <code>sources/</code>。</p>
+            <p>一篇文章存错了地方。我本可以手动改一下就算了。但我选择了顺藤摸瓜。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The audit<span class="original-heading-zh">审计</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>When I caught the Manidis misfiling, I audited every skill that writes to the brain. I have 13 of them. Skills for ingesting articles, PDFs, meeting transcripts, videos, investor updates, voice notes, tweets. Each one writes pages to the brain repo.</p>
+            <p>Only 3 out of 13 referenced the resolver.</p>
+            <p>The other 10 had hardcoded paths. Idea-ingest defaulted to <code>sources/</code>. PDF-ingest defaulted to <code>originals/</code>. Meeting-ingest wrote to <code>meetings/</code>. Each skill had internalized its own filing assumptions. Each one was a potential misfiling waiting to happen.</p>
+            <p>This is the pattern that kills agent systems. Not a dramatic failure. Not a hallucination that produces nonsense. A slow, silent drift where information goes to the wrong place, connections don't form, and the knowledge base gradually becomes a junk drawer with 14,700 files in it instead of a structured intelligence layer.</p>
+            <p>The fix wasn't fixing 10 skills individually. That's whack-a-mole. You fix one, another drifts. The fix was a shared filing rules document — <code>_brain-filing-rules.md</code> — and a mandate that every brain-writing skill reads <code>RESOLVER.md</code> before creating any page. One rule. Ten skills fixed.</p>
+            <p>The filing rules doc also catalogs common misfiling patterns. Sources vs. originals. People vs. companies (when someone IS a company). Civic vs. sources (the Manidis case). Every mistake, documented, so the same mistake can't happen a different way.</p>
+            <p>Zero misfilings since. Every new skill that writes to the brain now has a two-line mandate at the top: <em>Before creating any new brain page, read <code>brain/RESOLVER.md</code> and <code>skills/_brain-filing-rules.md</code>. File by primary subject, not by source format or skill name.</em></p>
+          </div>
+          <div class="bilingual-zh">
+            <p>发现 Manidis 文章的误归档后，我审计了所有向知识库写入的技能。一共 13 个：收录文章、PDF、会议记录、视频、投资更新、语音笔记、推文。每个都往知识库写东西。</p>
+            <p><strong>13 个里只有 3 个会查 Resolver。</strong></p>
+            <p>其余 10 个全是硬编码路径。idea-ingest 默认存 <code>sources/</code>。pdf-ingest 默认存 <code>originals/</code>。meeting-ingest 写到 <code>meetings/</code>。每个技能都内化了自己的归档假设。每个都是一颗等爆的定时炸弹。</p>
+            <p>这就是杀死 Agent 系统的模式。不是戏剧性的崩溃，不是产出胡言乱语的幻觉。而是<strong>缓慢、无声的漂移</strong>——信息去了错误的地方，关联无法形成，知识库从结构化的情报层逐渐变成了一个塞了 14,700 个文件的垃圾抽屉。</p>
+            <p>修复方法不是逐个修 10 个技能。那是打地鼠——修了 A，B 又漂移。正确做法是创建一份共享归档规则文档 <code>_brain-filing-rules.md</code>，并强制要求每个写入知识库的技能在创建任何页面前先读 <code>RESOLVER.md</code>。一条规则，10 个技能全修好。</p>
+            <p>归档规则文档还编目了常见误归档模式：sources 和 originals 的区别、people 和 companies 的区别（当某人本身就是一家公司时）、civic 和 sources 的区别（Manidis 案例）。每个错误都记录在案，让同样的错误不会以不同方式再发生。</p>
+            <p>此后零误归档。每个写入知识库的新技能，顶部都有两行强制令：<em>在创建任何新的知识库页面前，先读 <code>brain/RESOLVER.md</code> 和 <code>skills/_brain-filing-rules.md</code>。按主要主题归档，不要按来源格式或技能名称归档。</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The invisible skill problem<span class="original-heading-zh">隐形技能问题</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A resolver routes tasks to skills. But what happens when a skill exists and the resolver doesn't know about it?</p>
+            <p>We built a signature-tracking system inside the executive assistant skill. It worked perfectly. Tracked DocuSign deadlines, surfaced unsigned documents, drafted reminders. Beautiful piece of engineering. Completely invisible.</p>
+            <p>When someone asked "check my signatures" or "what do I need to sign," the system shrugged. The resolver didn't have a trigger for signatures. The skill existed. The capability existed. The system couldn't reach it. It's like having a surgeon on staff but not listing them in the hospital directory.</p>
+            <p>This is worse than not having the skill at all. A missing skill is honest — the system says "I can't do that" and you know to build it. A skill that exists but isn't reachable creates the illusion of capability. You think the system handles signatures. It doesn't. And you don't find out until the moment it matters.</p>
+            <p>After a month of building, we had 40+ skills. Nobody was maintaining the resolver table. Skills were being born but not registered. The system had capabilities it didn't know it had.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 把任务路由到技能。但如果一个技能存在，而 Resolver 不知道呢？</p>
+            <p>我们在行政助理技能里建了一个签名追踪系统。运行完美——追踪 DocuSign 截止日期，展示未签文件，起草提醒。漂亮的工程成果。<strong>完全隐形。</strong></p>
+            <p>当有人问"查一下我的签名"或"我需要签什么"时，系统一脸茫然。Resolver 里没有"签名"的触发条件。技能存在。能力存在。系统触达不了。<strong>就像医院有一位外科医生，但医院名录里没有登记。</strong></p>
+            <p>这比没有这个技能更糟。缺失的技能是诚实的——系统说"我做不到"，你知道该去建。但一个存在却不可达的技能创造了<strong>能力的幻觉</strong>。你以为系统能处理签名。它不能。你不会发现，直到关键时刻。</p>
+            <p>建了一个月后，我们有了 40 多个技能。没有人在维护 Resolver 表。技能不断诞生但没有注册。系统拥有它自己都不知道的能力。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Trigger evals & the meta-skill<span class="original-heading-zh">触发测试与元技能</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>So I built resolver trigger evals. A test suite of 50 sample inputs with expected outputs. Two failure modes: false negative (skill should fire but doesn't) and false positive (wrong skill fires). Both fixable by editing markdown. No code changes.</p>
+            <p>Then I invented <code>check-resolvable</code>. A meta-skill that walks the entire chain — AGENTS.md → skill file → code — and finds dead links.</p>
+            <p>First run found 6 unreachable skills out of 40+. Fifteen percent of the system's capabilities were dark. Fixed in an hour. Just added triggers to AGENTS.md.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>所以我建了触发测试。50 条"输入 → 期望输出"的测试套件。两种失败模式：假阴性（该触发没触发）和假阳性（触发了错误的技能）。两种都可以通过编辑 Markdown 修复，不需要改代码。</p>
+            <p>然后我发明了 <code>check-resolvable</code>。一个元技能，遍历整条链路——AGENTS.md → 技能文件 → 代码——找出死链接。</p>
+            <p>第一次运行在 40 多个技能中找到了 6 个不可达的。15% 的系统能力是"暗"的。一个小时修好，只是在 AGENTS.md 里加了触发条件。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Context rot<span class="original-heading-zh">上下文腐烂</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Here's the thing nobody tells you about resolvers: they decay.</p>
+            <p>Day 1, the routing table is perfect. Day 30, three new skills exist that nobody added. Day 60, trigger descriptions don't match how users phrase things. Day 90, the resolver is a historical document.</p>
+            <p>I noticed skills being invoked by direct instruction instead of through the resolver. The system worked because I knew which skill to call. That's not a system. That's a person with a filing cabinet.</p>
+            <p>The endgame: a resolver that learns from its own traffic. A reinforcement learning loop observing every task dispatch, periodically rewriting the resolver based on evidence. Not a human maintaining a table. The table maintaining itself.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>关于 Resolver，没人告诉你的一件事是：<strong>它们会腐烂。</strong></p>
+            <p>第 1 天，路由表完美。第 30 天，三个新技能没人加进去。第 60 天，触发描述和用户措辞不匹配。第 90 天，Resolver 变成历史文档。</p>
+            <p>我发现技能被直接指令调用而不是通过 Resolver。系统能运作是因为我记得该调哪个技能。<strong>那不是系统，是一个人加一个文件柜。</strong></p>
+            <p>终局：一张从自己的流量中学习的 Resolver。一个强化学习循环观察每次任务分发，定期基于证据重写 Resolver。不是人维护表格，是表格维护自己。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">Resolvers are fractal<span class="original-heading-zh">Resolver 是分形的</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>Resolvers compose. They exist at every layer of the system, not just the top.</p>
+            <p>The skill resolver lives in AGENTS.md. The filing resolver lives in RESOLVER.md. The context resolver lives inside each skill. Claude Code already has this pattern — every skill's description field IS the resolver. It's resolvers all the way down.</p>
+            <p>The same architecture, at every layer. That's what makes it scale from 5 skills to 50.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 是可组合的。它存在于系统的每一层，不仅仅是顶层。</p>
+            <p>技能 Resolver 住在 AGENTS.md 里。归档 Resolver 住在 RESOLVER.md 里。上下文 Resolver 住在每个技能内部。Claude Code 已经有了这个模式——每个技能的描述字段本身就是 Resolver。一路分形到底。</p>
+            <p>同样的架构，在每一层。这就是让系统从 5 个技能扩展到 50 个的关键。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The shape of the thing<span class="original-heading-zh">事物的形状</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>A resolver is 200 lines of markdown that replaced 20,000 lines of crammed context. When it's missing, everything slowly degrades. When it's present but untested, capabilities go dark. When it's tested but static, it rots within 90 days. When it's tested and self-healing, the system compounds.</p>
+            <p>Almost nobody is building them explicitly. Everyone is cramming 20,000 lines into the system prompt and wondering why the model seems dumber than it should be. The model isn't dumb. It's drowning. Give it a routing table and watch what happens.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>Resolver 是 200 行 Markdown，取代了 20,000 行填鸭式上下文。缺失时一切缓慢退化。存在但未测试时能力变暗。测试但静态时 90 天腐烂。测试且自愈时系统复利增长。</p>
+            <p>几乎没有人在主动建设 Resolver。每个人都在把 20,000 行塞进系统提示词。模型不蠢。<strong>它在溺水。给它一张路由表，看看会发生什么。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="original-section">
+        <h2 class="original-heading">The thing I didn't realize I was building<span class="original-heading-zh">我没意识到自己在建的东西</span></h2>
+        <div class="bilingual-block">
+          <div class="bilingual-en">
+            <p>What I actually built is an institutional memory that improves with use. Not a database. Not a search index. A living document that routes intelligence to the right place at the right time, and learns from every interaction where the routing was wrong.</p>
+            <p>That's not a system feature. That's an organizational capability. And it transfers to every domain where you need to route the right information to the right decision at the right moment.</p>
+          </div>
+          <div class="bilingual-zh">
+            <p>我实际建的是一种<strong>随使用而改进的制度记忆</strong>。不是数据库，不是搜索索引。一份活的文档，在对的时间把智能路由到对的地方，并从每次路由错误中学习。</p>
+            <p>这不是系统功能。这是一种<strong>组织能力</strong>。它适用于每一个需要在对的时刻将对的信息路由到对的决策的领域。</p>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

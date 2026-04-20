@@ -1,0 +1,120 @@
+  <section class="module" id="discussion" style="background: var(--color-bg-warm);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">09</span>
+        <h2 class="module-title">社区讨论</h2>
+        <p class="module-subtitle">支持、质疑、路线之争——帮你检验理解</p>
+      </div>
+
+      <!-- 质疑派 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">质疑：「不就是 Markdown 吗？」</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🤔</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@sherveen · Hacker News</div>
+            <p class="discussion-text bionic-target">If he weren't the CEO of YC, this wouldn't be on HN. This is not an impressive setup — it's primarily markdown files instructing Claude to adopt different personas.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「如果不是 YC CEO 发的，这根本上不了 HN。这不过是用 Markdown 文件让 Claude 扮演不同角色。」</p>
+            <p>这是最常见的质疑。回想模块 03 的问题：Skill File 和「高级 prompt」的区别到底在哪？如果你现在能说出<strong>参数化、可复用性、模型升级后自动变强</strong>这三点，说明你已经超越了这个批评者的理解。</p>
+          </div>
+        </div>
+
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">📊</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@the_af · Hacker News</div>
+            <p class="discussion-text bionic-target">Measuring progress in LoC is not something that is done anymore because it's a bad metric. 600,000 lines in 60 days tells us nothing about the quality or value of the output.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「用代码行数衡量进度早就过时了。60 天 60 万行什么都说明不了。」</p>
+            <p>这个批评是对的——LoC 确实不是好指标。但 Garry 真正在说的不是「我写了很多代码」，而是<strong>架构设计（Harness 怎么包装模型）决定了产出效率的量级差异</strong>。质量和数量是两个问题。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实测派 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">实测：「有的好用，有的一般」</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">⚡</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@madrox · Hacker News</div>
+            <p class="discussion-text bionic-target">Tested the system — the CEO skill was less effective, but the browser automation approach offered real advantages over Claude's built-in tools. The structured review skills uncovered legitimate XSS vulnerabilities.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#ff6600">Y</span> Hacker News</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「实测了——CEO skill 效果一般，但浏览器自动化确实比 Claude 内置工具有优势。结构化审查 skill 发现了真实的 XSS 漏洞。」</p>
+            <p>这验证了两件事：① Thin Harness 的专用 CLI 工具比通用 MCP 更快更好（模块 04 的 75x 速度差距）；② Skill File 在<strong>有明确流程的任务</strong>（安全审查）上效果最好，在模糊任务（「当 CEO」）上效果一般。</p>
+          </div>
+        </div>
+
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🏆</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">一位 CTO 的评价</div>
+            <p class="discussion-text bionic-target">Called gstack "god mode" and predicted over 90% of new code repositories would eventually use skill-based architectures. The structured review skills found real, subtle security flaws.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#e8590c">📰</span> TechCrunch 报道</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他称 gstack 是「上帝模式」，预测 90% 以上的新代码仓库最终会使用基于 Skill 的架构。结构化审查 Skill 发现了真实的、微妙的安全漏洞。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 路线之争 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">路线之争：Fat Harness vs Thin Harness</h3>
+      </div>
+
+      <div class="stagger-children">
+        <div class="discussion-card animate-in">
+          <div class="discussion-avatar">🚀</div>
+          <div class="discussion-body">
+            <div class="discussion-handle">@siddsax · X</div>
+            <p class="discussion-text bionic-target">LangChain shipped Deep Agents: the harness IS the product — built-in task planning, sub-agent spawning, middleware, hooks. Garry Tan dropped "Thin Harness, Fat Skills" the same week. Opposite thesis: the harness should be as thin as possible.</p>
+            <div class="discussion-meta">
+              <a><span class="source-badge" style="background:#0f1419">𝕏</span> X / Twitter</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="translation-block animate-in">
+          <div class="translation-plain">
+            <p>他说：「LangChain 同一周发布了 Deep Agents——框架本身就是产品，内置任务规划、子代理、中间件。Garry Tan 同一周提出了完全相反的论点。」</p>
+            <p>这是 AI 工程领域最核心的路线之争：<strong>智能放在框架里（LangChain），还是放在 Skill 里（Garry）？</strong>模块 04 的 Bloom 思考题问过你这个问题——现在你有了社区两方的真实论据来评估。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>

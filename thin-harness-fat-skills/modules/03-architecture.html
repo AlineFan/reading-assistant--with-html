@@ -1,0 +1,249 @@
+  <section class="module" id="architecture" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">02</span>
+        <h2 class="module-title">三层架构：先看全景</h2>
+        <p class="module-subtitle">智能往上推，执行往下推，中间保持薄</p>
+      </div>
+
+      <!-- Three Layer Architecture — Flowchart -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">架构全景</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>Garry 把 AI 系统拆成三层。核心思想是：<strong>把最需要智能的部分放最上面，最需要精确的部分放最下面，中间只放一个「传话的」</strong>。</p>
+          </div>
+        </div>
+        <div class="flowchart" style="margin-top: var(--space-4);">
+          <div class="flowchart-node fat-skill" style="width: 90%; max-width: 400px;">
+            <strong>Fat Skills — 大脑</strong><small>理解意图 · 做决策 · 处理模糊任务<br>90% 的价值在这一层</small>
+          </div>
+          <div class="flowchart-arrow"><span class="flowchart-label">发出指令 ↓</span></div>
+          <div class="flowchart-node thin-harness" style="width: 70%; max-width: 300px;">
+            <strong>Thin Harness — 翻译官</strong><small>~200 行代码 · 只负责传话<br>把 AI 的指令翻译给工具，把工具的结果翻译给 AI</small>
+          </div>
+          <div class="flowchart-arrow"><span class="flowchart-label">调用工具 ↓ 返回结果 ↑</span></div>
+          <div class="flowchart-node deterministic" style="width: 90%; max-width: 400px;">
+            <strong>Your App — 手脚</strong><small>只负责执行，不做思考<br>SQL 查询 · 读文件 · 搜索 · API 调用</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer-by-layer explanation -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">逐层解释</h3>
+        <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第一层：Fat Skills（智能层）</h4>
+              <p><strong>内容：</strong>用 Markdown 写的技能文件，包含 Skill File、Resolver、Diarization 这些概念（后面逐个讲）。</p>
+              <p style="margin-top: var(--space-2);"><strong>职责：</strong>理解用户意图、做决策、处理模糊任务——这些是代码做不了的，必须靠大模型的判断力。</p>
+              <p style="margin-top: var(--space-2);"><strong>地位：</strong>这就是「大脑」，90% 的价值在这一层。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第二层：Thin Harness（中间层）</h4>
+              <p><strong>Thin（薄）：</strong>代码量极少（~200 行），不包含任何业务逻辑。</p>
+              <p style="margin-top: var(--space-2);"><strong>Harness（线束）：</strong>包裹在底层工具外面的一层包装器。</p>
+              <p style="margin-top: var(--space-2);"><strong>它只做一件事：传话。</strong>把第一层 AI 的指令（JSON 格式）翻译给第三层的工具；把第三层工具返回的结果（查询数据、文件内容）打包成文字发回给第一层。</p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">总结：它是「翻译官 + 调度员」。不干活，只传话。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>第三层：Your App（工具层）</h4>
+              <p><strong>内容：</strong>SQL 查询、文件读写、搜索、API 调用这些确定性工具。</p>
+              <p style="margin-top: var(--space-2);"><strong>职责：</strong>提供精确结果。查数据库就是查数据库，读文件就是读文件。</p>
+              <p style="margin-top: var(--space-2);"><strong>地位：</strong>这是「手脚」，只负责执行指令，不做思考。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurant analogy -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">类比：餐厅怎么运作？</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Keep the harness THIN."</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">翻译</div>
+            <p>智能往上推进技能层，执行往下推进工具层，中间的框架保持极薄。</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-6);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">🧑‍🍳</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>总厨 = Fat Skills</h4>
+              <p>「我要一份加辣的宫保鸡丁。」——理解需求、做决策。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2);">🧾</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>服务员 = Thin Harness</h4>
+              <p>把总厨的话变成系统单（JSON in）：<code>{"菜": "宫保鸡丁", "辣度": "加辣"}</code>，传给后厨。后厨端出菜后，服务员端给顾客并说（text out）：「您的宫保鸡丁好了。」</p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">服务员不做饭，不点菜——只传话。这就是为什么它只需要 200 行代码。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">🔪</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>后厨 = Your App</h4>
+              <p>看到单子：切菜、炒菜。机械执行，确定性结果。</p>
+            </div>
+          </div>
+        </div>
+        <div class="translation-block animate-in" style="margin-top: var(--space-6);">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-success);">
+            <p><strong>这个设计的精髓：解耦。</strong>不管后厨从煤气灶换成电磁炉（MySQL → PostgreSQL），服务员只需要改一下传菜方式，总厨的菜谱（Skill File）完全不用动。AI 只管思考，不需要知道数据库怎么查。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 concepts preview -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">5 个概念，先有印象</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>接下来每个模块会深入讲一个概念。先用一句话建立印象：</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-4);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent); font-size: 0.7rem;">SK</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Skill File（技能文件）</h4>
+              <p>用 Markdown 写成的<strong>可复用流程</strong>——教 AI「怎么做」，像函数一样传参调用。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-2); font-size: 0.7rem;">TH</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Thin Harness（瘦框架）</h4>
+              <p>运行模型的<strong>最小包装层</strong>，只做循环、读写、上下文、安全四件事，其余全部交给 Skill。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3); font-size: 0.7rem;">RS</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver（上下文路由）</h4>
+              <p>一张<strong>自动触发规则表</strong>——当任务类型 X 出现时，自动加载文档 Y，让模型在开口前就有正确上下文。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4); font-size: 0.7rem;">LD</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Latent vs Deterministic</h4>
+              <p>AI 系统里的任务分两类：</p>
+              <p style="margin-top: var(--space-2);">
+                <strong>Deterministic（确定性任务）</strong>= 代码能算清楚的事。比如「这个创始人有多少条 GitHub commit」——查一下就有精确答案，不需要「理解」。
+              </p>
+              <p style="margin-top: var(--space-2);">
+                <strong>Latent（大模型理解任务）</strong>= 代码算不出来、必须靠大模型去「读懂」的事。比如「这个创始人说的和实际在做的一致吗」——没有固定答案，需要读懂语义、综合判断。
+              </p>
+              <p style="margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm);">
+                最常见的错误：把「代码能算清楚的事」扔给大模型——比如让 AI 给 800 人排座位，它会给你一张看起来合理但完全错误的座位表。
+              </p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success); font-size: 0.7rem;">DZ</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Diarization（结构化理解）</h4>
+              <p>读 50 份文档，输出 1 页判断——发现「他说的」和「他实际在做的」之间的矛盾，这是 SQL 和关键词搜索做不到的。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it all connects with YC example -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">实际运作：YC 创始人分析系统</h3>
+        <div class="translation-block">
+          <div class="translation-plain">
+            <p>这 5 个概念协同工作的样子：</p>
+          </div>
+        </div>
+        <div class="pipeline" style="margin-top: var(--space-4);">
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-accent);">1</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>用户输入意图</h4>
+              <p>「帮我分析这个创始人的背景」</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-3);">2</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Resolver 自动路由 → 调用 Skill File</h4>
+              <p>系统检测到「分析创始人」任务，自动加载 <code>/enrich-founder</code> 技能文件，按步骤调用 SQL、GitHub API、浏览器等确定性工具收集数据。</p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-actor-4);">3</div>
+              <div class="icon-line"></div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Diarization：AI 综合阅读，发现矛盾</h4>
+              <p>AI 完整阅读申请表 + 聊天记录 + GitHub 提交历史，输出：<code>SAYS: "Datadog for AI agents"</code> vs <code>ACTUALLY BUILDING: 80% commits in billing</code></p>
+            </div>
+          </div>
+          <div class="pipeline-stage">
+            <div class="pipeline-icon">
+              <div class="icon-circle" style="background: var(--color-success);">4</div>
+            </div>
+            <div class="pipeline-body">
+              <h4>Latent ↔ Deterministic 各司其职</h4>
+              <p>「言行是否一致」——需要理解力，交给 AI（Latent）判断。「共有多少条 commit」——需要精确结果，交给代码（Deterministic）统计。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>

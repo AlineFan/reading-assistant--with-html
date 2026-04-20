@@ -1,0 +1,92 @@
+  <section class="module" id="thin-harness" style="background: var(--color-bg);">
+    <div class="module-content">
+      <div class="module-header animate-in">
+        <span class="module-number">04</span>
+        <h2 class="module-title">Thin Harness：少即是多</h2>
+        <p class="module-subtitle">框架越瘦，AI 越强</p>
+      </div>
+
+      <!-- 没有它会怎样 -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">没有 Thin Harness 会怎样？</h3>
+        <div class="translation-block">
+          <div class="translation-plain" style="border-left: 3px solid var(--color-error);">
+            <p>Garry 描述了一个常见的反模式：<strong>Fat Harness</strong>——40 多个工具定义，吃掉一半上下文窗口。每个 REST API 端点都变成一个工具，每次 MCP 调用要 2-5 秒。</p>
+            <p>结果：<strong>3 倍的 token 消耗、3 倍的延迟、3 倍的失败率。</strong>你的同事抱怨「模型太笨了」——但问题不在模型，在于框架太胖，模型的注意力被 40 个工具定义淹没了。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen animate-in">
+        <h3 class="screen-heading">概念 ↔ 类比</h3>
+        <div class="translation-block">
+          <div class="translation-original">
+            <div class="translation-label">原文</div>
+            <p class="bionic-target">"The harness is the program that runs the LLM. It does four things: runs the model in a loop, reads and writes your files, manages context, and enforces safety. That's the 'thin.'"</p>
+          </div>
+          <div class="translation-plain">
+            <div class="translation-label">通俗解释</div>
+            <p><span class="term" data-definition="Harness：运行 AI 模型的外壳程序。只做四件事：循环执行、文件读写、上下文管理、安全约束。越简单越好。">Harness</span> 是包裹 AI 模型的程序。它只需要做四件事：让模型跑起来（循环）、读写文件、管理上下文、确保安全。<strong>仅此而已</strong>。多做的每一件事，都在稀释模型的注意力。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed comparison from article -->
+      <div class="screen animate-in">
+        <h3 class="screen-heading">文章实例：75 倍速度差距</h3>
+        <div class="flowchart">
+          <div class="flowchart-row">
+            <div class="flowchart-node deterministic" style="min-width: 200px; border-color: var(--color-error);">
+              Chrome MCP<small>截图 + 查找 + 点击 + 等待 + 读取</small>
+              <div style="font-size: var(--text-2xl); font-weight: 800; margin-top: 8px; color: var(--color-error);">15 秒</div>
+            </div>
+            <div class="flowchart-node fat-skill" style="min-width: 200px;">
+              Playwright CLI<small>截图 + 断言</small>
+              <div style="font-size: var(--text-2xl); font-weight: 800; margin-top: 8px; color: var(--color-success);">200 ms</div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: var(--space-4);">
+            <span class="flowchart-percent">75x</span>
+            <span style="font-size: var(--text-sm); color: var(--color-text-muted); margin-left: 8px;">速度差距</span>
+          </div>
+        </div>
+        <div class="translation-block" style="margin-top: var(--space-4);">
+          <div class="translation-plain">
+            <p>Chrome MCP 是「胖框架」思路——把浏览器的每个功能都暴露成工具。Playwright CLI 是「瘦框架」思路——做一个专用的命令行工具，只做你需要的事。Garry 的原话：<strong>「软件不需要再那么讲究了。只做你需要的。」</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom — cut to 2 -->
+      <div class="bloom-container animate-in">
+        <div class="bloom-header"><h4>深度思考</h4></div>
+        <div class="bloom-question" data-level="3">
+          <span class="bloom-level-label" style="color:#BF9530">应用</span>
+          <p>检查你目前使用的 AI 工具——你能识别出它的 Harness 层吗？哪些部分可以更「瘦」？</p>
+        </div>
+        <div class="bloom-question" data-level="5">
+          <span class="bloom-level-label" style="color:#D94F30">评估</span>
+          <p>LangChain 的 Deep Agents 认为「harness IS the product」。Garry Tan 认为 harness 应该尽可能薄。哪个观点更有说服力？为什么？</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-container animate-in" id="quiz-harness">
+        <div class="quiz-question-block" data-correct="B"
+             data-explanation-right="对！Fat Harness 的核心问题是把太多工具塞进上下文窗口，导致模型注意力被稀释。框架越胖，模型越「笨」。"
+             data-explanation-wrong="Fat Harness 的问题不是模型不够聪明，而是框架太臃肿——40 个工具定义占了一半上下文窗口，模型的注意力被稀释了。">
+          <p class="quiz-question">你的同事搭了一个 AI 工具，定义了 50 个 MCP 工具，每次操作要 3-5 秒。他抱怨「模型太笨了」。真正的问题是？</p>
+          <button class="quiz-option" data-value="A" onclick="selectOption(this)">A. 需要换一个更强的模型</button>
+          <button class="quiz-option" data-value="B" onclick="selectOption(this)">B. 框架太臃肿，工具定义占用了太多上下文窗口</button>
+          <button class="quiz-option" data-value="C" onclick="selectOption(this)">C. 需要写更好的 prompt</button>
+          <button class="quiz-option" data-value="D" onclick="selectOption(this)">D. MCP 协议本身有缺陷</button>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-harness')">检查答案</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-harness')">重试</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
